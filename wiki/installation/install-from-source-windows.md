@@ -19,7 +19,7 @@ Running the source Python (.py) files on a Windows system is not recommended unl
 
     ```
     cd sabnzbd
-    pip install -r requirements.txt
+    pip install -r requirements.txt --no-dependencies
     ```
 
 5. To enable multi-language support, run in the same window:

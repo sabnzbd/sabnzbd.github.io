@@ -24,7 +24,7 @@ Running the source Python (.py) files on a macOS system is not recommended unles
 3. Install the dependencies by running (might require Xcode):
 
     ```
-    python3 -m pip install -r requirements.txt
+    python3 -m pip install -r requirements.txt --no-dependencies
     ```
 
 4. Start SABnzbd by running:
