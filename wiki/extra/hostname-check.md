@@ -42,11 +42,11 @@ Access denied - Hostname verification failed: https://sabnzbd.org/hostname-check
 
 In the SABnzbd GUI (with access) and `sabnzbd.log` you will see
 ```
-Refused connection with hostname "superbox" from: ::1>Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36
+Refused connection with hostname "superbox" from: [::1]:54321 [Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.181 Safari/537.36]
 ```
 or
 ```
-Refused connection with hostname "mysabhost.duckdns.org" from: ::ffff:2.14.253.70>Mozilla/5.0 (Linux; Android 7.0; SM-G930F Build/NRD90M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.109 Mobile Safari/537.36
+Refused connection with hostname "mysabhost.duckdns.org" from: 2.14.253.70:54321 [Mozilla/5.0 (Linux; Android 7.0; SM-G930F Build/NRD90M) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/65.0.3325.109 Mobile Safari/537.36]
 ```
 
 # Disabling the error message

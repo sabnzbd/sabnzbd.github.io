@@ -38,6 +38,10 @@ redirect_from:
                     <td>Sender</td>
                 </tr>
                 <tr>
+                    <td>$date</td>
+                    <td>Date of the email, formatted for the <code>Date:</code> header</td>
+                </tr>
+                <tr>
                     <td>$status</td>
                     <td>Job status: True for success</td>
                 </tr>
@@ -113,6 +117,10 @@ redirect_from:
                     <td>Sender</td>
                 </tr>
                 <tr>
+                    <td>$date</td>
+                    <td>Date of the email, formatted for the <code>Date:</code> header</td>
+                </tr>
+                <tr>
                     <td>$amount</td>
                     <td>Number of jobs added</td>
                 </tr>
@@ -152,6 +160,10 @@ redirect_from:
                     <td>Sender</td>
                 </tr>
                 <tr>
+                    <td>$date</td>
+                    <td>Date of the email, formatted for the <code>Date:</code> header</td>
+                </tr>
+                <tr>
                     <td>$url</td>
                     <td>URL</td>
                 </tr>
@@ -167,7 +179,8 @@ redirect_from:
 </div>
 
 
-<p>You can create one or more of your own templates. In the <a href="/wiki/configuration/{{ site.wiki_version }}/folders">Config-&gt;Folders</a> page you can specify a folder for the templates.<br>
+<p>You can create one or more of your own templates. You can specify a folder for the templates with <code>email_dir</code> in <code>sabnzbd.ini</code> (see <a href="/wiki/configuration/{{ site.wiki_version }}/notifications">Config-&gt;Notifications</a>).<br>
+    This setting can only be changed in the INI file, not in the web interface or through the API.<br>
     SABnzbd will look for files ending with <code>.tmpl</code> and will send an email message for <em>every</em> template.<br>
     If you want to use different email formats based on the email recipient, you can use conditional formatting (see example below).<br>
 </p>
@@ -175,14 +188,13 @@ redirect_from:
 <p><span class="label label-danger">WARNING</span> do not modify the standard templates, but make a copy in your own template folder.<br>
     If you modify the standard templates, they will be lost when uninstalling or when upgrading to a new SABnzbd release.
 </p>
-<p>Below is the standard template, called <code>email-us-en.tmpl</code>, which is located in the program folder of SABnzbd.<br>
+<p>Below is the standard template, called <code>email-en.tmpl</code>, which is located in the program folder of SABnzbd.<br>
     In the template whitespace and line endings are significant.<br>
     Note the empty line between the headers and the actual message. This is an essential element of the email protocol.<br>
     Also, note the <strong>slurp</strong> command, this removes unwanted line endings in the <strong>for</strong>-loops.
 </p>
 <div class="code">
-    <pre><code>#encoding utf-8
-##
+    <pre><code>##
 ## Default Email template for SABnzbd
 ## This a Cheetah template
 ## Documentation: https://sabnzbd.org/wiki/extra/email-templates
@@ -226,7 +238,7 @@ Sorry!
 </pre>
 </div>
 <h2 id="toc1">Languages</h2>
-<p>The email template is available in 5 languages. Given the UI language, the right template will be picked.<br>
+<p>The email templates are available in all languages supported by the interface. Given the UI language, the right template will be picked.<br>
     Note that when you have your own email template folder, SABnzbd does not support multiple languages.<br>
     It will just process all the templates in the folder, thereby assuming that you will write your templates<br>
     in the desired language anyway.
@@ -237,8 +249,7 @@ Sorry!
     A very simplified example:
 </p>
 <div class="code">
-    <pre><code>#encoding utf-8
-&lt;!--#if $cat == "video" #--&gt;&lt;!--#slurp#--&gt;
+    <pre><code>&lt;!--#if $cat == "video" #--&gt;&lt;!--#slurp#--&gt;
 To: $to
 From: $from
 Date: $date

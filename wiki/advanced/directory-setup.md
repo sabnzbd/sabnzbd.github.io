@@ -11,6 +11,10 @@ For Posix (Linux) `~` means your home folder.
 
 <span class="label label-warning">NOTE</span> The paths of the `log_dir` and `admin_dir` will be relative to the location of the `sabnzbd.ini` file unless a fixed path is set.
 The `download_dir`, `complete_dir` and `dirscan_dir` are relative to the current user's home directory.
+When SABnzbd is started with `-f` and a `sabnzbd.ini` in a non-standard location, all relative paths are relative to the folder of that INI file instead.
+
+<span class="label label-warning">NOTE</span> The `download_dir`, `complete_dir` and the category folders cannot be located inside the program folder of SABnzbd.
+SABnzbd refuses such a folder with the error `Folder ... is inside the program folder, this is not allowed`.
 
 <span class="label label-warning">NOTE</span> You can set fixed paths such as `D:\Downloads`, or `/Volumes/nameofdrive/Downloads`.
 However, the path must be accessible to SABnzbd **when it is launched**, otherwise it will be reset to the default path.

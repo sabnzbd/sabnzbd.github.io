@@ -13,7 +13,7 @@ The Windows- and macOS-packages of SABnzbd automatically contain that module. On
 # Installation with Python's packaging manager `pip` 
 
 <div class="alert alert-warning">
-    These instructions assume that <code>python</code> and <code>pip</code> refer to the Python 3 installation on your system.<br>On some older systems Python 2 is the default <code>python</code> and you should instead use the <code>python3</code> and <code>pip3</code> commands.
+    These instructions assume that <code>python</code> and <code>pip</code> refer to the Python 3 installation on your system. On some systems you might need to use the <code>python3</code> and <code>pip3</code> commands instead.
 </div>
 
 <hr/>
@@ -31,7 +31,7 @@ You might need to first install the python-development module (`python3-dev` or 
 If you need to install a specific version to match your version of SABnzbd, you can specify this in the command:
 
 ```
-pip install sabctools==7.0.1
+pip install sabctools==10.4.0
 ```
 
 <hr/>
@@ -39,7 +39,7 @@ pip install sabctools==7.0.1
 
 # Installation on Linux
 
-**Jump to: [Ubuntu (via PPA)](#installation-on-ubuntu-via-ppa), [Ubuntu](#installation-on-ubuntu-without-ppa), [Fedora / RedHat](#installation-on-fedora--redhat), [OpenSuSE](#installation-on-opensuse) or [FreeBSD](#installation-on-freebsd).**
+**Jump to: [Ubuntu (via PPA)](#installation-on-ubuntu-via-ppa), [Ubuntu](#installation-on-ubuntu-without-ppa), [Fedora / RedHat](#installation-on-fedora--redhat) or [OpenSuSE](#installation-on-opensuse).**
 
 ### Installation on Ubuntu via PPA
 
@@ -105,7 +105,7 @@ pip install -r requirements.txt --no-dependencies
 
 ## Multiple installations of python
 
-If you have multiple installations of Python on your machine (<code>python</code>/<code>python2</code>/<code>python3</code> or different versions of Python 3), you have to make sure SABCTools is installed into the correct Python environment. And 'correct' means the Python installation used by SABnzbd. The command is then:
+If you have multiple installations of Python on your machine (<code>python</code>/<code>python3</code> or different versions of Python 3), you have to make sure SABCTools is installed into the correct Python environment. And 'correct' means the Python installation used by SABnzbd. The command is then:
 
 ```
 /path/to/correct/python -m pip install -r requirements.txt --no-dependencies
@@ -126,12 +126,12 @@ SABnzbd will check if SABCTools is installed.
 If SABCTools is installed, and the version is correct, SABnzbd will print in the log:
 
 ```
-SABCTools module (v7.0.1)... found!
+SABCTools module (v10.4.0)... found!
 ```
 
 If your version of `sabctools` does not match the version required by SABnzbd, you get:
 ```
-SABCTools disabled: no correct version found! (Found v6.0.0, expecting v7.0.1)
+SABCTools disabled: no correct version found! (Found v6.0.0, expecting v10.4.0)
 ```
 
 ## Issues

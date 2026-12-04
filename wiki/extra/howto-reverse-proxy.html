@@ -37,8 +37,20 @@ A reverse proxy can be used to allow authenticated users access to an intranet e
     Require all granted
     ProxyPass http://localhost:8080/sabnzbd
     ProxyPassReverse http://localhost:8080/sabnzbd
+    RequestHeader set X-Forwarded-Proto "https"
 </Location>
 {% endhighlight %}
+<p>The <code>RequestHeader</code> line requires <code>mod_headers</code> (<code>sudo a2enmod headers</code>) and should only be used when Apache serves the site over HTTPS. <code>mod_proxy</code> adds the <code>X-Forwarded-For</code> header by itself.</p>
+
+<hr>
+<h2 id="xff">Client addresses and X-Forwarded-For</h2>
+<p>Behind a proxy, every connection comes from the proxy instead of from the real client. SABnzbd uses the <code>X-Forwarded-For</code> header sent by the proxy to find the real client address, which is needed for <a href="/wiki/configuration/{{ site.wiki_version }}/general">External internet access</a> and for the logging. This header is only trusted when it comes from a trusted proxy:</p>
+<ul>
+    <li>By default, the header is trusted when the proxy connects from the same device (loopback) or from a private network address that is part of your <code>local_ranges</code> (<code>192.168.x.x</code>, <code>10.x.x.x</code>, <code>172.16.x.x</code>).</li>
+    <li>When the proxy is outside your local network, add its address or network to <code>xff_trusted_hosts</code> in <a href="/wiki/configuration/{{ site.wiki_version }}/special">Config-&gt;Special</a>, no restart is needed. Once set, this list replaces the private networks of the default (loopback always stays trusted), so include every proxy you use.</li>
+    <li>The proxy must send the <code>X-Forwarded-For</code> header, as in the configurations on this page. The <code>Forwarded</code> header is not supported. This also requires <code>verify_xff_header</code> (enabled by default) in <a href="/wiki/configuration/{{ site.wiki_version }}/special">Config-&gt;Special</a>.</li>
+    <li>When the header arrives from a peer that is not trusted, the request is refused, because the real client cannot be identified. See <a href="/wiki/extra/access-denied">External internet access</a> for the message in the log.</li>
+</ul>
 
 <hr>
 <h2 id="toc1">Nginx</h2>
