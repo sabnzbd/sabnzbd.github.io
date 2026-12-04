@@ -7,19 +7,19 @@ title: Folders
     <tbody>
         <tr>
             <td><strong>Temporary Download Folder</strong></td>
-            <td>Enter the path to a folder SABnzbd can use to store files as they are downloaded. Once the file is complete, it will verify then extract to the Complete Folder. You can just enter "Incomplete" to keep it relative to your Base Folder or enter the full path such as <code>C:\Incomplete</code> and SABnzbd will create the folder.</td>
+            <td>Enter the path to a folder SABnzbd can use to store files as they are downloaded. Once the file is complete, it will verify then extract to the Complete Folder. You can just enter "Incomplete" to keep it relative to your Base Folder or enter the full path such as <code>C:\Incomplete</code> and SABnzbd will create the folder.<br>This folder can only be changed while the queue is empty. The Completed Download Folder cannot be this folder or inside it, and this folder cannot be inside the SABnzbd program folder.</td>
         </tr>
         <tr>
             <td><strong>Minimum Free Space for Temporary Download Folder</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>There should be enough space to contain the largest complete job + 10% to repair jobs. When free space on the drive that holds the temporary folder is below this, SABnzbd automatically pauses. <br>You enter the amount in bytes but you can use factors like <code>K, M, G</code> etc.</td>
+            <td>There should be enough space to contain the largest complete job + 10% to repair jobs. When free space on the drive that holds the temporary folder is below this, SABnzbd automatically pauses. <br>You enter the amount in bytes but you can use factors like <code>K, M, G, T</code> etc. The default is <code>500M</code>.</td>
         </tr>
         <tr>
             <td><strong>Completed Download Folder</strong></td>
-            <td>The completed download folder is the default download location for all items, unless indicated otherwise from the <a href="/wiki/configuration/{{ site.wiki_version }}/categories">Categories</a> page.</td>
+            <td>The completed download folder is the default download location for all items, unless indicated otherwise from the <a href="/wiki/configuration/{{ site.wiki_version }}/categories">Categories</a> page.<br>Use <a href="/wiki/configuration/{{ site.wiki_version }}/sorting">Sorting</a> to automatically organize and rename your completed downloads. The folder cannot be inside the SABnzbd program folder.</td>
         </tr>
         <tr>
             <td><strong>Minimum Free Space for Completed Download Folder</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>There should be enough space to contain the largest complete job and some more if the extracted files are larger when unpacked. When free space on the drive that holds the complete folder is below this, SABnzbd is automatically paused. <br>You enter the amount in bytes but you can use factors like <code>K, M, G</code> etc.</td>
+            <td>There should be enough space to contain the largest complete job and some more if the extracted files are larger when unpacked. When free space on the drive that holds the complete folder is below this, SABnzbd is automatically paused. <br>You enter the amount in bytes but you can use factors like <code>K, M, G, T</code> etc.<br>Will not work if a category folder is on a different disk.</td>
         </tr>
         <tr>
             <td><strong>Auto resume</strong><br><span class="label label-primary">Advanced</span></td>
@@ -56,10 +56,6 @@ title: Folders
             <td>This specifies the folder where user scripts (post-processing and pre-queue) are stored. On Windows, users may specify a .cmd or .bat file; other extensions can be executed with the <code>PATHEXT</code> variable. On Unix any installed script type can be used, including common choices such as shell or Python, provided the file is executable (<code>chmod +x file</code>) and starts with a valid <a href="https://en.wikipedia.org/wiki/Shebang_(Unix)">shebang line</a>. <br>Read more about creating <a href="/wiki/configuration/{{ site.wiki_version }}/scripts/post-processing-scripts">Post-processing</a> and <a href="/wiki/configuration/{{ site.wiki_version }}/scripts/pre-queue-scripts">Pre-queue</a> scripts.</td>
         </tr>
         <tr>
-            <td><strong>Email Templates Folder</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>You can define your own <a href="/wiki/advanced/email-templates">Email Templates</a>.</td>
-        </tr>
-        <tr>
             <td><strong>Password File</strong><br><span class="label label-primary">Advanced</span></td>
             <td>A text file of known passwords, one password per line, that should be attempted on passworded archives (RAR, 7z and ZIP). See also <a href="/wiki/advanced/password-protected-rars">Password-protected RARs</a>.<br><span class="label label-danger">WARNING</span> Checking passwords takes time, do not list more than ~30 passwords in this file!</td>
         </tr>
@@ -71,7 +67,7 @@ title: Folders
     <tbody>
         <tr>
             <td><strong>Administrative Folder</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>Location for queue, admin and history database.</td>
+            <td>Location for queue, admin and history database. The queue must be empty to change it. Existing data is not moved and SABnzbd must be restarted.</td>
         </tr>
         <tr>
             <td><strong>Backup Folder</strong><br><span class="label label-primary">Advanced</span></td>
@@ -83,7 +79,7 @@ title: Folders
         </tr>
         <tr>
             <td><strong>Log Folder</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>This folder holds error/warning/info/debug logging data.</td>
+            <td>This folder holds error/warning/info/debug logging data. Changes require a restart. The <strong>Purge Logs</strong> button removes the old log files.</td>
         </tr>
         <tr>
             <td><strong>.nzb Backup Folder</strong><br><span class="label label-primary">Advanced</span></td>

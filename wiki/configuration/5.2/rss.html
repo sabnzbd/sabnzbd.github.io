@@ -52,6 +52,31 @@ Accept || second*steps</code>
 </div>
 
 <hr>
+<h2>Adding a feed</h2>
+<p>Use <code>Add Feed</code> (or <code>Edit Feed</code> for an existing feed) to set:</p>
+<table class="table table-bordered table-hover">
+    <tbody>
+        <tr>
+            <td><strong>Name</strong></td>
+            <td>The name of the feed.</td>
+        </tr>
+        <tr>
+            <td><strong>Feed URLs</strong></td>
+            <td>The URL of the feed. Use <code>Add URL</code> to add more URLs. Their results are combined into one feed.</td>
+        </tr>
+        <tr>
+            <td><strong>Enabled</strong></td>
+            <td>Automatically check this feed for new items.</td>
+        </tr>
+        <tr>
+            <td><strong>Fetch duplicates</strong></td>
+            <td>Only shown when duplicate detection is enabled. Fetch the NZB before checking for duplicates. Use this for feeds that only remove items once they are fetched.</td>
+        </tr>
+    </tbody>
+</table>
+<p>The <code>Read All Feeds Now</code> button reads all enabled feeds immediately. To refresh a disabled feed, use <code>Read Feed</code> on that feed.</p>
+
+<hr>
 <h2>Categories</h2>
 <p>
     For each feed you can set the category or the <a href="/wiki/extra/job-options">job options</a> for all jobs in the feed in the top row, or for each <code>Accept</code> filter specifically.<br>
@@ -90,12 +115,12 @@ Accept || second*steps</code>
             <td>Require job to have this category (<strong>after</strong> mapping the indexer category to your own categories). <br>If matched, go to next filter. If not matched, reject job.</td>
         </tr>
         <tr>
-            <td><code>At Least</code></td>
-            <td>The size of the job should be at least this. You can use <code>K/M/G</code> notation, where <code>100M</code> means at least 100Mbyte. <br>If size correct, go to next filter. If size not correct, reject job.</td>
+            <td><code>At least</code></td>
+            <td>The size of the job should be at least this. You can use <code>K/M/G</code> notation, where <code>100M</code> means at least 100Mbyte. Not applied when the feed gives no size. <br>If size correct, go to next filter. If size not correct, reject job.</td>
         </tr>
         <tr>
-            <td><code>At Most</code></td>
-            <td>The size of the job should be at most this. You can use <code>K/M/G</code> notation, where <code>200M</code> means at most 200Mbyte. <br>If size correct, go to next filter. If size not correct, reject job.</td>
+            <td><code>At most</code></td>
+            <td>The size of the job should be at most this. You can use <code>K/M/G</code> notation, where <code>200M</code> means at most 200Mbyte. Not applied when the feed gives no size. <br>If size correct, go to next filter. If size not correct, reject job.</td>
         </tr>
         <tr>
             <td><code>From SxxEyy</code></td>
@@ -112,9 +137,9 @@ Accept || second*steps</code>
             <td><code>Age</code></td>
             <td>
                 Require the job's age to match this expression.<br>
-                Use <code>&lt;</code> or <code>&gt;</code> followed by a number and a unit: <code>s</code> (seconds), <code>m</code> (minutes), <code>h</code> (hours), <code>d</code> (days), <code>w</code> (weeks), <code>mo</code> (months), or <code>y</code> (years).<br>
+                Use <code>&lt;</code> or <code>&gt;</code> (also <code>&lt;=</code> and <code>&gt;=</code>) followed by a number and an optional unit: <code>s</code> (seconds), <code>m</code> (minutes), <code>h</code> (hours), <code>d</code> (days, the default), <code>w</code> (weeks), <code>mo</code> (months), or <code>y</code> (years). A number without <code>&lt;</code> or <code>&gt;</code> means younger than.<br>
                 E.g. <code>&lt;30d</code> means younger than 30 days, <code>&gt;12h</code> means older than 12 hours.<br>
-                If matched, go to next filter. If not matched, reject job.
+                If matched, go to next filter. If not matched, reject job. Items without a known age are not rejected.
             </td>
         </tr>
     </tbody>
@@ -161,7 +186,11 @@ Accept || second*steps</code>
 <hr>
 <h2>Automatic processing</h2>
 <p>
-    If you check the checkbox next to the name of the feed, it will be automatically processed. The time between scans can be set with <code>RSS checking rate</code>. This can be overridden by using the Scheduler.
+    If you check the checkbox next to the name of the feed, it will be automatically processed. The time between scans is set with <code>RSS Checking Interval</code> (<code>15</code> to <code>1440</code> minutes, default <code>60</code>). The interval is ignored while a <em>Read RSS feeds</em> schedule exists in the <a href="/wiki/configuration/{{ site.wiki_version }}/scheduling">Scheduler</a>, but clicking <code>Read All Feeds Now</code> starts interval scanning again.
+    Feeds are read one after another, with a 15 second pause in between.
+</p>
+<p>
+    If a feed or one of its URLs fails to load, the other URLs and feeds are still processed. Problems of a scheduled read are written to the warnings in the log, use <code>Read Feed</code> to check the feed again and see the problems on its filter page.
 </p>
 
 <hr>

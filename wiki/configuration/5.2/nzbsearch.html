@@ -1,0 +1,75 @@
+---
+title: Indexer Search
+---
+<p>
+    SABnzbd can search one or more indexers for NZB files and add the results to your queue, without leaving SABnzbd.
+    An indexer is a website that indexes Usenet content to help you find NZBs.
+    To use the Indexer Search you need an account at one or more indexers.
+    An indexer account is separate from your Usenet provider account, which is required to download.
+</p>
+<p>
+    The indexer must support the Newznab API, which most indexers do.
+    For a list of NZB sources, <a href="/wiki/introduction/nzb-sources">see here.</a>
+</p>
+
+<hr>
+<h2>Adding an indexer</h2>
+<p>
+    Fill in the fields in the top row and press <code>Add</code>:
+</p>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Field</th>
+            <th>Meaning</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Enable checkbox</td>
+            <td>Only enabled indexers are used when searching. Indexers that are added with this unchecked are stored but not searched.</td>
+        </tr>
+        <tr>
+            <td><code>Name</code></td>
+            <td>A name of your choosing for the indexer. Leading and trailing spaces and square brackets are removed.</td>
+        </tr>
+        <tr>
+            <td><code>Indexer URL</code></td>
+            <td>The address of the indexer, for example <code>https://api.indexer.example</code>. If you leave out <code>http://</code> or <code>https://</code>, <code>https://</code> is used.</td>
+        </tr>
+        <tr>
+            <td><code>API Key</code></td>
+            <td>The API key of your account at the indexer. You can find it in your profile on the indexer's website. The key is hidden when the indexer is saved.</td>
+        </tr>
+    </tbody>
+</table>
+
+
+<p><span class="label label-warning">NOTE</span> Each indexer also has the options <code>api_path</code> (default <code>/api</code>) and <code>notes</code> in the <code>[indexers]</code> section of <code>sabnzbd.ini</code>, which are not shown in the web interface. Only change <code>api_path</code> if your indexer uses a different path for its Newznab API.</p>
+
+<hr>
+<h2>Searching</h2>
+
+<p>
+    Every enabled indexer is searched at the same time and the results are combined into one list, sorted by age with the newest first.
+    The list shows the name, size, age and category of each result. The indexer is shown as its icon, hover over it to see the host name.
+    The title links to the details page on the indexer, if the indexer provides one.
+    A lock icon indicates that the indexer reports the NZB as password protected.
+</p>
+<p>
+    The category list is built from the categories that your enabled indexers report. These are the Newznab categories, such as Movies, TV and Audio with their subcategories.
+    Your last used category is remembered in the browser.
+</p>
+<p>
+    At most the 100 latest results of each indexer are shown. If the indexers report more matches, the number of available results is shown at the bottom of the window.
+    An indexer that does not answer within 15 seconds or returns an error is skipped, and the results of the other indexers are still shown.
+    Use more specific search terms or a category to narrow down the results.
+</p>
+
+<hr>
+<h2>Adding a result</h2>
+<p>
+    Press <code>Add</code> next to a result to open the regular Add NZB window with the NZB link filled in.
+    There you can choose the category, post-processing, script, priority and other <a href="/wiki/extra/job-options">job options</a> before adding the job to the queue.
+    The NZB is downloaded directly from the indexer by SABnzbd.
+</p>

@@ -21,7 +21,7 @@ You can change the location of these files by entering the full path to both in 
 
 If you want trouble-free communication you need a certificate from a Certificate Authority. [Let's Encrypt](https://letsencrypt.org/) issues these for free (see below); commercial authorities also sell them, but for just accessing SABnzbd there is no need to pay for one.
 
-To turn on access using HTTPS, you need to enable HTTPS in [Config->General](/wiki/configuration/{{ site.wiki_version }}/general#toc1). This will enable HTTPS on the main listening port. If you want it to listen on a different port specific for HTTPS, you can specify this by clicking on Advanced.
+To turn on access using HTTPS, you need to enable HTTPS in [Config->General](/wiki/configuration/{{ site.wiki_version }}/general#toc0). This will enable HTTPS on the main listening port. If you want it to listen on a different port specific for HTTPS, you can specify this by clicking on Advanced.
 
 <span class="label label-warning">NOTE</span> If you upgraded from an older version of SABnzbd, the HTTPS port (under Advanced) might be set to `9090`. Set it to empty to enable HTTPS on the main port.
 
@@ -31,6 +31,8 @@ If you expose SABnzbd to the Internet you can use `443` as port number, as this 
 
 If you run SABnzbd behind an Apache proxy, you can create free valid certificates using Let's Encrypt.
 [A guide is available on the forums.](https://forums.sabnzbd.org/viewtopic.php?f=1&t=19684)
+
+<span class="label label-warning">NOTE</span> When a reverse proxy in front of SABnzbd is not on your local network, SABnzbd does not trust the `X-Forwarded-For` header it sends until you add the proxy to `xff_trusted_hosts` in [Config->Special](/wiki/configuration/{{ site.wiki_version }}/special). See [How to hide SABnzbd behind a Reverse Proxy](/wiki/extra/howto-reverse-proxy) for details.
 
 ## Create a self-signed certificate with OpenSSL
 

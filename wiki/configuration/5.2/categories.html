@@ -3,15 +3,15 @@ title: Categories
 ---
 
 <p>
-    User-defined categories allow precise control over groups of downloads. When added to the queue, downloads can be placed in the appropriate category automatically depending on your settings. The download's category may also be manually applied later.
+    User-defined categories allow precise control over groups of downloads. When added to the queue, downloads can be placed in the appropriate category automatically depending on your settings. The download's category may also be manually applied later. The <code>Default</code> row holds the settings used for downloads that match no category.
 </p>
 
 <h3>Properties that may be set for a category, as desired:</h3>
 <ul>
-    <li>What priority to give them. Note that jobs with "Force" priority will ignore the paused state of the queue.</li>
+    <li>What priority to give them (<code>Default</code>, <code>Force</code>, <code>High</code>, <code>Normal</code>, <code>Low</code> or <code>Paused</code>). Note that jobs with "Force" priority will ignore the paused state of the queue.</li>
     <li>How the file should be processed (see <a href="/wiki/extra/job-options">Job Options</a>).</li>
     <li>The user-script to execute after the download (from the Scripts Folder defined in <a href="/wiki/configuration/{{ site.wiki_version }}/folders">Folders</a>).</li>
-    <li>The folder or full path for final storage. A relative folder is placed inside your Completed Download Folder; a full path is used as-is. <br>Ending the path with an asterisk <code>*</code> will prevent creation of job folders.</li>
+    <li>The folder or full path for final storage. A relative folder is placed inside your Completed Download Folder, a full path is used as-is. <br>Ending the path with an asterisk <code>*</code> will prevent creation of job folders. A category folder cannot be inside the Temporary Download Folder or the SABnzbd program folder.</li>
 </ul>
 
 <p>
@@ -28,10 +28,10 @@ title: Categories
     <li>When a download gets added via the API that also specifies a category.</li>
 </ul>
 
-<h3 id="toc0">Indexer tag or Group field</h3>
+<h3 id="toc0">Indexer Categories / Groups</h3>
 <p>
     By default, downloads are automatically categorized by the indexer providing a category inside the nzb or the newsgroup in which the job is located (i.e., <code>alt.binaries.teevee</code>). Categories can be re-ordered to set the order in which matching should happen. For example, this lets you put <code>Movies &gt; 4K</code> in a special category and the rest of the movies in a category with just the indexer tag <code>Movies</code>.
 </p>
 <p>
-    Basic wildcards are supported. For example, some <a href="/wiki/introduction/nzb-sources">indexers</a> use sub-categories like <code>TV &gt; HD</code>. Instead of listing all possible categories, you may simply use <code>TV*</code>. The same applies to newsgroups (i.e., <code>alt.bin*</code>).
+    Basic wildcards are supported. For example, some <a href="/wiki/introduction/nzb-sources">indexers</a> use sub-categories like <code>TV &gt; HD</code>. Instead of listing all possible categories, you may simply use <code>TV*</code>. The same applies to newsgroups (i.e., <code>alt.bin*</code>). Use commas to separate multiple terms.
 </p>

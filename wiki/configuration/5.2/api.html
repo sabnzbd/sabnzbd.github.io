@@ -604,6 +604,7 @@ title: API reference
 <p>Full history output with details about all jobs. The <code>queue</code> and the <code>history</code> output share many common fields, but the history also contains statistics about how much has been downloaded in the past day, week, month and total.</p>
 <pre><code>api?mode=history&amp;start=START&amp;limit=LIMIT&amp;cat=CATEGORY&amp;search=SEARCH&amp;nzo_ids=NZO_ID_1,NZO_ID_2,NZO_ID_3&amp;failed_only=0</code></pre>
 <p><span class="label label-warning">NOTE</span> Some of the less obvious output parameters are described below.</p>
+
 <table class="table table-bordered table-hover">
     <thead>
         <tr>
@@ -1101,6 +1102,10 @@ title: API reference
             <td>Get the anonymized log file</td>
         </tr>
         <tr>
+            <td><a href="#scriptlog">scriptlog</a></td>
+            <td>Get the output of the post-processing script of a job</td>
+        </tr>
+        <tr>
             <td><a href="#del_config">del_config</a></td>
             <td><span class="label label-primary">True/False</span> <span class="label label-warning">Config lock</span> Delete a configuration item within the "servers", "rss", "categories", "sorters", or "indexers" sections.</td>
         </tr>
@@ -1175,6 +1180,22 @@ title: API reference
         <tr>
             <td><code>mode=config</code> <code><a href="#purge_log_files">name=purge_log_files</a></code></td>
             <td><span class="label label-primary">True/False</span> <span class="label label-warning">Config lock</span> Remove all old log files, keeping only the current <code>sabnzbd.log</code></td>
+        </tr>
+        <tr>
+            <td><a href="#nzbsearch">nzbsearch</a></td>
+            <td>Search the configured indexers</td>
+        </tr>
+        <tr>
+            <td><code>mode=nzbsearch</code> <code>name=caps</code></td>
+            <td>Get the indexer category tree and the configured indexers</td>
+        </tr>
+        <tr>
+            <td><code>mode=config</code> <code><a href="#test_indexer">name=test_indexer</a></code></td>
+            <td>Test the connection to an indexer</td>
+        </tr>
+        <tr>
+            <td><a href="#sessions">sessions</a></td>
+            <td>List, or log out, the active web interface sessions</td>
         </tr>
         <tr>
             <td><a href="#translate">translate</a></td>
@@ -1273,10 +1294,96 @@ title: API reference
 }
 {% endhighlight %}
 
+<h2 id="nzbsearch">Search the indexers</h2>
+<p>Search all enabled <a href="/wiki/configuration/{{ site.wiki_version }}/nzbsearch">indexers</a> concurrently. Results are sorted by age, newest first.</p>
+<pre><code>api?mode=nzbsearch&amp;search=SEARCH&amp;cat=CATEGORY_IDS</code></pre>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Input parameter</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>search</code></td>
+            <td>The text to search for</td>
+        </tr>
+        <tr>
+            <td><code>cat</code> <small>optional</small></td>
+            <td>Newznab category IDs to limit the search to (separated by a comma)</td>
+        </tr>
+    </tbody>
+</table>
+<p><span class="label label-warning">NOTE</span> The <code>url</code> of each result contains the API key of the indexer, so this call requires a higher <strong>External internet access</strong> level (see <a href="/wiki/configuration/{{ site.wiki_version }}/general">General</a>) than <code>name=caps</code>.</p>
+{% highlight json %}
+{
+    "nzbsearch": {
+        "query": "ubuntu",
+        "results": [
+            {
+                "title": "ubuntu-24.04-desktop-amd64",
+                "url": "https://indexer.example/api?t=get&id=abcdef&apikey=INDEXER_APIKEY",
+                "baselink": "indexer.example",
+                "size_str": "5.8 GB",
+                "age": "3d",
+                "category": "Other > Misc",
+                "details_url": "https://indexer.example/details/abcdef",
+                "password": false
+            }
+        ],
+        "total": 1,
+        "total_available": 1
+    }
+}
+{% endhighlight %}
+<p>Get the standard Newznab category tree and the configured indexers:</p>
+<pre><code>api?mode=nzbsearch&amp;name=caps</code></pre>
+<p>Returns the <code>categories</code> and <code>indexers</code> lists.</p>
+
+<h2 id="test_indexer">Test an indexer <span class="label label-warning">Config lock</span></h2>
+<p>Test the connection and credentials of an indexer, using the values you supply. If <code>api_key</code> consists only of <code>*</code> characters, the stored API key of the existing indexer is used.</p>
+<pre><code>api?mode=config&amp;name=test_indexer&amp;indexer=INDEXER_NAME&amp;host=HOST&amp;api_key=API_KEY</code></pre>
+{% highlight json %}
+{
+    "value": {
+        "result": true,
+        "message": "Connected"
+    }
+}
+{% endhighlight %}
+
+<h2 id="sessions">Web interface sessions</h2>
+<p>List the sessions that are logged in to the web interface. Sessions are only used when a username and password are set.</p>
+<pre><code>api?mode=sessions</code></pre>
+{% highlight json %}
+{
+    "sessions": [
+        {
+            "id": "SESSION_ID",
+            "created": 1786000000,
+            "last_seen": 1786003600,
+            "expires": 1786600000,
+            "ip": "192.168.1.20",
+            "user_agent": "Mozilla/5.0 ..."
+        }
+    ]
+}
+{% endhighlight %}
+<p>Log out a single session:</p>
+<pre><code>api?mode=sessions&amp;name=delete&amp;value=SESSION_ID</code></pre>
+<p>Log out all sessions, including the one making the call:</p>
+<pre><code>api?mode=sessions&amp;name=delete_all</code></pre>
+
 <h2 id="showlog">Get the anonymized log file</h2>
 <p>The log file is automatically anonymized and a copy of the <code>sabnzbd.ini</code> is attached.</p>
 <p><span class="label label-warning">NOTE</span> This call ignores the <code>output</code> parameter, it will always serve the file as a download.</p>
 <pre><code>api?mode=showlog</code></pre>
+
+<h2 id="scriptlog">Get the post-processing script output</h2>
+<p>The output of the post-processing script of a job in the history is not part of the <code>history</code> output. Retrieve it as plain text with the <code>nzo_id</code> of the job:</p>
+<pre><code>api?mode=scriptlog&amp;value=NZO_ID</code></pre>
+<p><span class="label label-warning">NOTE</span> This call ignores the <code>output</code> parameter, it always returns the output as plain text.</p>
 
 <h2 id="del_config">Delete a configuration item within the "servers", "rss", "categories", "sorters", or "indexers" sections. <span class="label label-warning">Config lock</span></h2>
 <p>Used to delete an entry from the limited sections.</p>

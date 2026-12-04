@@ -73,7 +73,8 @@ title: Special settings
                 When the API is accessed by external tools without proper authentication, SABnzbd will show a warning.
                 This is a security warning that you should take seriously. However, it seems that there are some security tools that try to access anything that looks like a webserver.
                 If you cannot remove the cause of the warnings, you can choose to disable the warning.<br>
-                If disabled, for blocked requests no error message (such as <code>Access denied</code>) is returned to the client.
+                If disabled, for blocked requests no error message (such as <code>Access denied</code>) is returned to the client.<br>
+                <br><span class="label label-warning">NOTE</span> Cannot be changed through the API or restored from a backup, only in Config-&gt;Special or in <code>sabnzbd.ini</code>.
             </td>
         </tr>
         <tr>
@@ -122,7 +123,7 @@ title: Special settings
         <tr>
             <td><code>keep_awake</code></td>
             <td><span class="glyphicon glyphicon-check"></span></td>
-            <td>Disable to stop SABnzbd's attempts to keep the system awake while the queue isn't empty.</td>
+            <td>Windows and macOS only. Disable to stop SABnzbd's attempts to keep the system awake while the queue isn't empty.</td>
         </tr>
         <tr>
             <td><code>new_nzb_on_failure</code></td>
@@ -178,7 +179,8 @@ title: Special settings
             <td><code>verify_xff_header</code></td>
             <td><span class="glyphicon glyphicon-check"></span></td>
             <td>Use the address in the <code>X-Forwarded-For</code> header to determine who a request came from, when the header is sent by a trusted proxy. Intended for use with a reverse proxy setup, where the IP address making the connection (as seen from the perspective of SABnzbd) is that of the proxy server rather than the system where the request actually originated. Which proxies are trusted is set with <code>xff_trusted_hosts</code>.<br>
-            <br>When disabled no proxy is trusted, and a request carrying the header is refused rather than treated as coming from the proxy, because the client behind it cannot be identified. Requires a restart.</td>
+            <br>When disabled no proxy is trusted, and a request carrying the header is refused rather than treated as coming from the proxy, because the client behind it cannot be identified.<br>
+            <br><span class="label label-warning">NOTE</span> Cannot be changed through the API or restored from a backup, only in Config-&gt;Special or in <code>sabnzbd.ini</code>.</td>
         </tr>
         <tr>
             <td><code>direct_write</code></td>
@@ -200,7 +202,7 @@ title: Special settings
             <td><code>par2_quick_verify</code></td>
             <td><span class="glyphicon glyphicon-check"></span></td>
             <td>
-                <p>Verify downloads against the par2 files using the checksums recorded while the articles were downloaded, instead of reading every file back from disk afterwards. A complete download then needs no full read of its files to verify them, and par2 only reads the parts that the downloaded checksums cannot prove.</p>
+                <p>Verify downloads against the par2 files using the checksums recorded while the articles were downloaded, instead of reading every file back from disk afterwards. A complete download then needs no full read of its files to verify them, and par2 only reads the parts that the downloaded checksums cannot prove. Only applies to files written with <code>direct_write</code>, other files are read in full.</p>
                 <p>Disable to have par2 read and check every file in full.</p>
             </td>
         </tr>
@@ -235,7 +237,7 @@ title: Special settings
         <tr>
             <td><code>max_url_retries</code></td>
             <td><code>10</code></td>
-            <td>How many times failed NZB fetches will be retried. Each retry increases the waiting interval (60, 120, 180 seconds, and so on). Only applies to errors that might be resolved when trying again later, like a server being temporarily unresponsive.</td>
+            <td>How many times failed NZB fetches will be retried. Each retry increases the waiting interval (60, 120, 180 seconds, and so on). Only applies to errors that might be resolved when trying again later, like a server being temporarily unresponsive. Minimum 1.</td>
         </tr>
         <tr>
             <td><code>req_completion_rate</code></td>
@@ -244,18 +246,18 @@ title: Special settings
                 Minimum percentage to allow pre-check to continue downloading. <br>
                 A perfect download (with the usual 10% par2 files) would have 110%.<br>
                 100% means that the rar files and the par2-files combined are the same amount of bytes as only the rar-set, if it was fully complete.<br>
-                Anything less than 100% is by definition not repairable.
+                Anything less than 100% is by definition not repairable, so the range is 100 to 200.
             </td>
         </tr>
         <tr>
             <td><code>wait_ext_drive</code></td>
             <td><code>5</code></td>
-            <td>When SABnzbd wants to store files on the final destination, this destination might be an external drive. Especially USB drives can take considerable time to wake up after going into standby. SABnzbd will try 5 times with intervals of one second. You can increase this value if needed.</td>
+            <td>When SABnzbd wants to store files on the final destination, this destination might be an external drive. Especially USB drives can take considerable time to wake up after going into standby. SABnzbd will try 5 times with intervals of one second. You can increase this value if needed. Range 1 to 60.</td>
         </tr>
         <tr>
             <td><code>max_foldername_length</code></td>
             <td><code>246</code></td>
-            <td>On most filesystems, the size of each path segment in a filename is limited to 255 characters. Set this option to limit each element of the total path to the provided number of characters. Each element will be truncated to the specified number. Note that this should not be raised above the default (such as to the 'full' 255) since space needs to be reserved for modifications by SABnzbd processes such as automated unpacking.</td>
+            <td>On most filesystems, the size of each path segment in a filename is limited to 255 characters. Set this option to limit each element of the total path to the provided number of characters. Each element will be truncated to the specified number. Note that this should not be raised above the default (such as to the 'full' 255) since space needs to be reserved for modifications by SABnzbd processes such as automated unpacking. Range 20 to 65000.</td>
         </tr>
         <tr>
             <td><code>url_base</code></td>
@@ -270,21 +272,21 @@ title: Special settings
                 Setting it to 1 may reduce CPU consumption and make bandwidth limiting smoother.
                 Increasing it may improve download speed. <br>
                 If you configure a <a href="/wiki/configuration/{{ site.wiki_version }}/general">Maximum line speed</a> of more than <code>150MB</code> it will automatically be set from <code>2</code> to <code>4</code>.<br>
-                Requires manual restart of SABnzbd to become active.
+                Requires manual restart of SABnzbd to become active. Minimum 1.
             </td>
         </tr>
         <tr>
             <td><code>switchinterval</code></td>
             <td><code>0.005</code></td>
             <td>
-                The number of seconds a thread is allowed to run before switching to another. Setting a lower number may improve disk write speed. <br>
+                The number of seconds a thread is allowed to run before switching to another. Setting a lower number may improve disk write speed. Minimum 0.001.<br>
                 Requires manual restart of SABnzbd to become active.
             </td>
         </tr>
         <tr>
             <td><code>direct_unpack_threads</code></td>
             <td><code>3</code></td>
-            <td>When Direct Unpack is enabled we only allow this number of unpackers to be active at the same time. This is to limit strain on the system's disks. <br>Note that there can be an additional unpack active if a job is also being post-processed.</td>
+            <td>When Direct Unpack is enabled we only allow this number of unpackers to be active at the same time. This is to limit strain on the system's disks. <br>Note that there can be an additional unpack active if a job is also being post-processed. Minimum 1.</td>
         </tr>
         <tr>
             <td><code>par2_threads</code></td>
@@ -304,7 +306,7 @@ title: Special settings
         <tr>
             <td><code>ssdp_broadcast_interval</code></td>
             <td><code>15</code></td>
-            <td>Interval between Simple Service Discovery Protocol (SSDP) broadcasts, announcing the presence of SABnzbd to other systems on the local network.</td>
+            <td>Interval between Simple Service Discovery Protocol (SSDP) broadcasts, announcing the presence of SABnzbd to other systems on the local network. Range 1 to 600.</td>
         </tr>
         <tr>
             <td><code>unrar_parameters</code></td>
@@ -336,14 +338,16 @@ title: Special settings
             <td></td>
             <td>Specify a (comma separated) list of one or more network ranges where the <a href="/wiki/configuration/{{ site.wiki_version }}/general">External internet access</a> level doesn't apply and the full interface is available. Sending Bonjour and SSDP broadcasts is also limited to these ranges. If defined, the local ranges replace the default handling based on rfc1918 and rfc4193 <a href="https://en.wikipedia.org/wiki/Private_network" target="_blank">private</a> network ranges.<br>
             <br>Network ranges should be set in their standard notation with a prefix or netmask (e.g. <code>192.168.1.0/24</code> or <code>10.42.0.0/255.255.0.0</code>). Input in the form of SABnzbd's older local_ranges setting (e.g. <code>192.168.1.</code>, intended for use with Python's <code>str.startswith()</code>) is also accepted and continues to work.<br>
-            <br>Which hosts may identify the clients behind them is set separately, with <code>xff_trusted_hosts</code>. Naming a range as local can only restrict that, never extend it.</td>
+            <br>Which hosts may identify the clients behind them is set separately, with <code>xff_trusted_hosts</code>. Naming a range as local can only restrict that, never extend it.<br>
+            <br><span class="label label-warning">NOTE</span> Cannot be changed through the API or restored from a backup, only in Config-&gt;Special or in <code>sabnzbd.ini</code>.</td>
         </tr>
         <tr>
             <td><code>xff_trusted_hosts</code></td>
             <td></td>
             <td>Specify a (comma separated) list of one or more network ranges whose <code>X-Forwarded-For</code> header may be trusted, so the client it names is used instead of the address of the proxy that connected. Needed when the reverse proxy in front of SABnzbd is not on your local network. Unlike <code>local_ranges</code>, listing a range grants it no access of its own; the clients it names are subject to <a href="/wiki/configuration/{{ site.wiki_version }}/general#toc-eia">External internet access</a> as usual.<br>
-            <br>These ranges replace the default, which is the private network ranges narrowed by <code>local_ranges</code>. Loopback is always trusted, entries that are not networks are ignored with a warning, and a change requires a restart.<br>
-            <br>Only trust a provider's published ranges if your server cannot be reached except through your own account with that provider, or anyone else using it can choose the address the header names.</td>
+            <br>These ranges replace the default, which is the private network ranges narrowed by <code>local_ranges</code>. Loopback is always trusted, and entries that are not networks are ignored with a warning.<br>
+            <br>Only trust a provider's published ranges if your server cannot be reached except through your own account with that provider, or anyone else using it can choose the address the header names.<br>
+            <br><span class="label label-warning">NOTE</span> Cannot be changed through the API or restored from a backup, only in Config-&gt;Special or in <code>sabnzbd.ini</code>.</td>
         </tr>
         <tr>
             <td><code>ext_rename_ignore</code></td>
@@ -355,7 +359,7 @@ title: Special settings
 <hr>
 <h2 id="toc2">Very special option</h2>
 <p>Below is one option that cannot be set from the Web UI, because it would defeat its security purpose.<br>
-    You can only access it by directly editing the <code>sabnzbd.ini</code> file, while SABnzbd is not running.
+    You can only enable it by directly editing the <code>sabnzbd.ini</code> file, while SABnzbd is not running.
 </p>
 <table class="table table-bordered table-hover">
     <thead>
@@ -369,7 +373,7 @@ title: Special settings
         <tr>
             <td><code>config_lock</code></td>
             <td><span class="glyphicon glyphicon-unchecked"></span></td>
-            <td>If 1, forbids all access to the Config pages.</td>
+            <td>If 1, forbids access to the Config pages and the config API calls, so settings can no longer be changed.</td>
         </tr>
     </tbody>
 </table>
