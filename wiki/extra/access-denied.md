@@ -30,10 +30,22 @@ Local means a private IP address (`192.168.x.x`, `10.x.x.x` and `172.16.x.x`). A
 If your client gets "External internet access denied", and you don't understand that, check your SABnzbd GUI or sabnzbd.log for the exact logging.
 You will see the IP address of the client which is refused. For example
 
-`Refused connection from: 1.2.3.4 [curl/8.2.1]`
+`Refused connection from: 1.2.3.4:51234 [curl/8.2.1]`
 
 Especially with virtual machines, docker, tunnels, proxies and IPv6, you might see a different IP address than you expected. 
 Anyway: allow External Access, if you trust that access. Or add that IP range to SABnzbd's local_ranges.
+
+## Behind a reverse proxy
+
+If SABnzbd is behind a reverse proxy that is not on your local network, you might see this instead:
+
+`Refused connection from: 203.0.113.7:51234 [curl/8.2.1] - X-Forwarded-For received from 203.0.113.7, which is not in xff_trusted_hosts`
+
+The proxy tells SABnzbd who the real client is with the `X-Forwarded-For` header, but SABnzbd only trusts that header from the local network by default, or from the hosts listed in `xff_trusted_hosts`.
+Add the address (or network) of the proxy to `xff_trusted_hosts` on the [Special](/wiki/configuration/{{site.wiki_version}}/special) page of the Config, no restart is needed.
+Listing hosts replaces the default trust of the local network (loopback is always trusted), so also list the proxies on your local network that you already use.
+For a proxy outside your network this is only logged at info level, so check `sabnzbd.log` if you do not see it in the warnings.
+See [How to hide SABnzbd behind a Reverse Proxy](/wiki/extra/howto-reverse-proxy#xff) for details.
 
 
 # Advanced options

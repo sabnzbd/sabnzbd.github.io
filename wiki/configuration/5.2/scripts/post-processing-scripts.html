@@ -33,7 +33,7 @@ title: Post-processing scripts
 <h2 id="env_vars">Environment variables</h2>
 <p>All information is passed to the script via environment variables.</p>
 
-<p><span class="label label-warning">NOTE</span> <strong>Since SABnzbd 5.2.0, scripts no longer receive command-line parameters.</strong></p>
+<p><span class="label label-warning">NOTE</span> <strong>Scripts do not receive command-line parameters.</strong></p>
 
 <table class="table table-bordered table-hover">
     <thead>
@@ -188,10 +188,6 @@ title: Post-processing scripts
                 The URL to the SABnzbd <a href="/wiki/configuration/{{ site.wiki_version }}/api">API</a>, for example <code>http://127.0.0.1:8080/api</code>.<br>
                 It does not include the required <code>apikey</code> parameter, use <code>SAB_API_KEY</code>.
             </td>
-        </tr>
-        <tr>
-            <td><code>SAB_PAR2_COMMAND</code></td>
-            <td>The path to the <code>par2</code> command on the system that SABnzbd uses</td>
         </tr>
         <tr>
             <td><code>SAB_RAR_COMMAND</code></td>

@@ -21,10 +21,9 @@ title: FAQ
             <li><a href="#toc10">I'm using Opera! Why doesn't it work?</a></li>
             <li><a href="#toc11">SABnzbd says "Out of your server's retention?". What does that mean?</a></li>
             <li><a href="#toc12">SABnzbd shows a very slow download speed, with a extremely high ETA, but is progressing quite fast through the post, and then fails.</a></li>
-            <li><a href="#toc13">SABnzbd is stuck repairing a file, how do I fix it?</a></li>
+            <li><a href="#toc13">SABnzbd is stuck unpacking a file, how do I fix it?</a></li>
             <li><a href="#toc14">An NZB just failed post-processing, how do I re-process it?</a></li>
             <li><a href="#toc15">An NZB died halfway through downloading. Do I really have to re-download all 600 gigs?</a></li>
-            <li><a href="#toc16">What are CRC errors, and how do I fix them?</a></li>
             <li><a href="#toc17">Where are are my files?</a></li>
             <li><a href="#why-login">SABnzbd is asking for a password and I didn't set one/forgotten the password, what do I do?</a></li>
             <li><a href="#toc22">Error: (10049, "Can't assign requested address")</a></li>
@@ -41,6 +40,7 @@ title: FAQ
             <li><a href="#toc25">Why doesn't SABnzbd download all PARs for a post?</a></li>
             <li><a href="#toc26">How can I download a set of PAR files without activating auto-par2 mode?</a></li>
             <li><a href="#toc27">How do I upgrade SABnzbd to a new version?</a></li>
+            <li><a href="#indexer-search">Can I search for NZBs from within SABnzbd?</a></li>
             <li><a href="#virusscanners">Virus scanners and false positives with new SABnzbd releases</a></li>
             <li><a href="#toc28">What does R/U/D or Repair/Unpack/Delete mean?</a></li>
             <li><a href="#toc29">How do I change my download folder to another drive?</a></li>
@@ -72,15 +72,16 @@ title: FAQ
 <p>NZB Website</p>
 <p>Third Party tools</p>
 <h2 id="toc4">Which versions of Python are supported?</h2>
-<p>SABnzbd only supports Python 3.10 or higher. </p>
+<p>SABnzbd only supports Python 3.10 or higher. The Windows and macOS builds of SABnzbd come with Python included.</p>
 <h2 id="toc5">Can SABnzbd run on NAS / Android / operating system XYZ / … ?</h2>
 <p>SABnzbd can run on an operating system that provides / runs:</p>
 <ol>
     <li>Python 3.10 (or higher) and pip</li>
-    <li>the Python library Cheetah (installed using pip)</li>
-    <li>par2 and unrar</li>
-    <li>optionally the Python library yEnc</li>
+    <li>the Python packages from <code>requirements.txt</code> (installed using pip), including <code>sabctools</code> and <code>CT3</code> (Cheetah)</li>
+    <li>unrar</li>
+    <li>optionally 7-Zip</li>
 </ol>
+<p>par2 is built into SABnzbd, no external par2 is needed (SABnzbd 5.1 and older do need <code>par2</code>).</p>
 <p>The creators of SABnzbd provide the source code of SABnzbd, plus ready-to-install-and-run packages for Windows and macOS.<br>
     Others provide (or don't provide) packages for other operating systems. If you want SABnzbd on another operating system, search for an existing package for that OS, or make it work yourself.<br>
     On top of the above, SABnzbd requires some amount of RAM: more is better, especially for high-speed Internet connections and/or big downloads. 256MB of RAM (or less) without swap space will cause problems and crashes.
@@ -119,10 +120,10 @@ title: FAQ
 <p>If you think it's SABnzbd's fault, you should try to download the same post with another program like Grabit (Windows) or nzbget (Linux) to see if that works.</p>
 <h2 id="toc12">SABnzbd shows a very slow download speed, with a extremely high ETA, but is progressing quite fast through the post, and then fails.</h2>
 <p>These are the symptoms of a post that's not available on your news server. Easy check: during the download, hover your mouse above the item; it will show a high number of missing articles.</p>
-<h2 id="toc13">SABnzbd is stuck repairing a file, how do I fix it?</h2>
-<p>SABnzbd processes files sequentially, so if Par2 stops working the rest of your downloaded files will get hung up. To fix this, open your operating system's task manager and manually kill the par2 process. The item it was working on will be marked as "failed", so you'll have to manually verify and unrar that job.</p>
+<h2 id="toc13">SABnzbd is stuck unpacking a file, how do I fix it?</h2>
+<p>SABnzbd processes files sequentially, so if unrar or 7-Zip stops working the rest of your downloaded files will get hung up. To fix this, open your operating system's task manager and manually kill the unrar or 7-Zip process. The item it was working on will be marked as "failed", so you'll have to manually verify and unrar that job.</p>
 <h2 id="toc14">An NZB just failed post-processing, how do I re-process it?</h2>
-<p>At the moment there is no method to do this automatically in SABnzbd. However, the only time doing this should actually accomplish anything is if you had to kill a stalled Par2 or Unrar process. In all other cases, having SABnzbd try to re-try a download shouldn't do anything, since if SABnzbd failed it likely failed for a <em>good reason</em>. However, at a future date we may implement re-try post-processing as part of a broader post-processing queue rewrite.</p>
+<p>At the moment there is no method to do this automatically in SABnzbd. However, the only time doing this should actually accomplish anything is if you had to kill a stalled Unrar or 7-Zip process. In all other cases, having SABnzbd try to re-try a download shouldn't do anything, since if SABnzbd failed it likely failed for a <em>good reason</em>. However, at a future date we may implement re-try post-processing as part of a broader post-processing queue rewrite.</p>
 <h2 id="toc15">An NZB died halfway through downloading. Do I really have to re-download all 600 gigs?</h2>
 <p>When you used a partial NZB or did not have enough par2 files, all is not lost.<br>
     A failed job will have an entry in History. If it's just a case of a full destination disk, click Retry.<br>
@@ -220,16 +221,23 @@ password = ""</code>
     You can only stop SABznbd by using the shutdown function in the web-interface or by manually killing the process.
 </p>
 <h2 id="toc25">Why doesn't SABnzbd download all PARs for a post?</h2>
-<p>SABnzbd only downloads the PAR files it needs. It starts by downloading all normal files and the smallest par. If the files don't pass our QuickCheck function, we run a full par2 verification. Once SABnzbd determines how many files are broken or missing it will go back and intelligently download only however many pars it needs and repair.</p>
+<p>SABnzbd only downloads the PAR files it needs. It starts by downloading all normal files and the smallest par. The files are checked against the par2 information while they are downloaded, if they don't pass this check, we run a full par2 verification. Once SABnzbd determines how many files are broken or missing it will go back and intelligently download only however many pars it needs and repair.</p>
 <h2 id="toc26">How can I download a set of PAR files without activating auto-par2 mode?</h2>
 <p>Select None as your PostProcess option while importing your nzb file.<br>
     You will have to do your post-processing manually!
 </p>
 <h2 id="toc27">How do I upgrade SABnzbd to a new version?</h2>
 <p>It's simple! All your settings are stored away from the main SABnzbd folder, and will be kept between upgrades.<br>
-    If you are moving between major versions (such as a 0.4 version to a 0.5 version) it is recommended that you finish your current queue. As major versions may create new queue files (your old queue file will still exist if you choose to go back to it and finish up downloading)<br>
+    If you are moving between major versions (such as a 4.5 version to a 5.2 version) it is recommended that you finish your current queue. As major versions may create new queue files (your old queue file will still exist if you choose to go back to it and finish up downloading)<br>
+    You can directly upgrade from version 3.0.0 and newer. Older versions need a Queue repair.<br>
     <strong>For Windows</strong> just run the installer and it will replace your old version!<br>
     <strong>For macOS / Linux</strong> just overwrite your current SABnzbd folder with the new files.
+</p>
+
+<h2 id="indexer-search">Can I search for NZBs from within SABnzbd?</h2>
+<p>Yes, you can search your Newznab-compatible indexers directly from SABnzbd.<br>
+    First add your indexers in Config -&gt; Indexers. There you can also enable or disable the search feature (<code>enable_nzbsearch</code>).<br>
+    When it is enabled, a search icon (&ldquo;Search indexers&rdquo;) appears in the top menu of the Glitter interface. Use it to search all your indexers and add results directly to the queue.
 </p>
 
 <h2 id="virusscanners">Virus scanners and false positives with new SABnzbd releases</h2>
@@ -288,7 +296,6 @@ password = ""</code>
     A tip for macOS users, to save to an external drive, enter /Volumes/nameofdrive/Downloads
 </p>
 <p>To save to a network share, make sure it has write access and enter \\NameOfPc\\Folder<br>
-    You currently cannot use this for the incomplete folder in windows due to a par2 bug.
 </p>
 <h2 id="toc30">How do I run SABnzbd as a portable/self contained program?</h2>
 <p>See <a href="/wiki/extra/howto-portable">How to make a portable installation</a>.
@@ -303,7 +310,7 @@ password = ""</code>
     <li>the post is not available (anymore) on the news server you use because the post has been (partly) removed (possibly because of DMCA notices)</li>
     <li>the post itself has too little repair block (par files)</li>
     <li>the NZB you created did not include par files</li>
-    <li>The post has an unusual naming convention and SABnzbd doesn't understand the relation between RAR files and PAR2 files. Manual repair is the only solution (Windows users can use QuickPar).</li>
+    <li>The post has an unusual naming convention and SABnzbd doesn't understand the relation between RAR files and PAR2 files. Manual repair is the only solution (Windows users can use MultiPar, others can use par2cmdline).</li>
 </ul>
 <p>Things worth trying:</p>
 <ul>

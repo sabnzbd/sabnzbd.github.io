@@ -4,6 +4,12 @@ redirect_from:
     - /wiki/installation/multicore-par2
 ---
 
+<div class="alert alert-warning">
+    <b>This page only applies to SABnzbd 5.1 and older.</b><br>
+    Since SABnzbd 5.2, par2 is built into SABnzbd and no external <code>par2</code> program is used, so there is nothing to install.
+    To tune the speed of verification and repair, use the <code>par2_threads</code> and <code>par2_file_threads</code> settings in <b>Config-&gt;Special</b>.
+</div>
+
 `par2cmdline-turbo` is a drop-in replacement for the original `par2cmdline` and its forks (`mt` and `tbb`). 
 It greatly improves verification and repair performance by using optimizations on x86 and ARM platforms.
 
