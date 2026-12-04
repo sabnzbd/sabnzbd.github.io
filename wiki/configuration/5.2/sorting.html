@@ -11,7 +11,7 @@ title: Sorting
 
 <p>The job name serves as the primary source of information for the sorting. The more standard the naming, the better your chances of a job getting properly recognized, assigned the right job type, and correctly sorted. Additional information may be sourced from metadata embedded in the NZB.</p>
 
-<p><span class="label label-warning">NOTE</span> If Sorting is active for a specific job, the "Deobfuscate final filenames" feature will not be applied.</p>
+<p><span class="label label-warning">NOTE</span> The "Deobfuscate final filenames" feature runs before sorting. When the sort string renames files, the sorter decides the final file name.</p>
 
 <hr>
 <h2 id="toc2">Basic settings</h2>
@@ -28,19 +28,20 @@ title: Sorting
         </tr>
         <tr>
             <td><strong>Sort String</strong></td>
-            <td>The sorting expression with pattern keys, constructing a path of your choice. If the sort string ends in a pattern that indicates a file name (<em>.%ext</em> or <em>%fn</em>), its last part will be used for renaming files; otherwise, the constructed path will be created as a directory and the downloaded files moved there without renaming. See the presets and the <a href="#toc6">sort string examples</a> section below for examples.</td>
+            <td>The sorting expression with pattern keys, constructing a path of your choice. If the sort string ends in a pattern that indicates a file name (<em>.%ext</em> or <em>%fn</em>), its last part will be used for renaming files; otherwise, the constructed path will be created as a directory and the downloaded files moved there without renaming. See the presets and the <a href="#toc6">sort string examples</a> section below for examples.<br>
+                The sort string is relative to the Complete Download Folder (or the category folder). Use an absolute path to sort to another location. The <em>Test Data</em> field shows the processed result of a job name while you edit the sort string.</td>
         </tr>
         <tr>
             <td><strong>Affected Job Types</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>The job type(s) this sorter should apply to. Use <em>Ctrl</em> or <em>Shift</em> to select multiple options.</td>
+            <td>The job type(s) this sorter should apply to: <em>All</em>, <em>Series</em>, <em>Series with air dates</em>, <em>Movies</em> or <em>Other / Unknown</em>. Use <em>Ctrl</em> or <em>Shift</em> to select multiple options.</td>
         </tr>
         <tr>
             <td><strong>Affected Categories</strong></td>
-            <td>One or more categories this sorter should apply to. Use <em>Ctrl</em> or <em>Shift</em> to select multiple options.</td>
+            <td>One or more categories this sorter should apply to. Use <em>Ctrl</em> or <em>Shift</em> to select multiple options. A sorter without categories is never applied.</td>
         </tr>
         <tr>
             <td><strong>Minimum Filesize</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>The minimum file size that at least one file in a job must meet for the sorter to kick in.</td>
+            <td>Files smaller than this (and sample files) are not renamed by the sorter, they are only moved into the sorted folder. The default is <em>50M</em>.</td>
         </tr>
         <tr>
             <td><strong>Multi-part Label</strong><br><span class="label label-primary">Advanced</span></td>
@@ -92,7 +93,7 @@ title: Sorting
         </tr>
         <tr>
             <td></td>
-            <td>%title</td>
+            <td>%title (also %t and %sN)</td>
             <td>Show or Movie Name</td>
         </tr>
         <tr>

@@ -8,6 +8,8 @@ This can significantly reduce disk I/O and CPU overhead on fast local storage, b
 
 In classic append mode, SABnzbd only writes data sequentially from the start of the file onwards. With Direct Write, the assembler can use the known offsets of yEnc articles so that bytes land at their intended positions earlier. This means that, even when some articles are missing or delayed, the layout of the file on disk more closely matches the original posting, which can sometimes give repair a better chance at recovery.
 
+Direct Write is enabled by default. SABnzbd checks at startup, and whenever you change the `Temporary Download Folder`, whether the filesystem supports it, and disables it with a warning if it does not (see below).
+
 # When to use Direct Write
 
 Use Direct Write when:
@@ -20,7 +22,7 @@ Configuring an [Article Cache Limit](/wiki/configuration/{{ site.wiki_version }}
 Avoid enabling Direct Write when:
 
 - The download or complete folders point to network shares (SMB/NFS) or slow USB drives.
-- You are using a spinning hard drive (HDD) without an Article Cache, as the random write pattern will hurt performance.
+- You are using a spinning hard drive (HDD) without an Article Cache, as the random write pattern will hurt performance. SABnzbd detects rotational drives and slow writes by itself and then keeps articles in the Article Cache (see [Direct Decode](#direct-decode-and-the-write-monitor)), so no manual tuning is needed in most cases.
 
 # How it works
 
@@ -66,6 +68,26 @@ Direct Write relies on the following settings:
    - For very fast lines and SSD/NVMe storage: consider higher values if you have free RAM.
    - As a rule of thumb, try to size the cache so that it can hold at least one of your "typical" files in memory.
 
+3. **Direct Decode**
+
+   - Location: [Config->Special](/wiki/configuration/{{ site.wiki_version }}/special#toc0), option `direct_decode` (enabled by default, requires `direct_write`).
+   - See below.
+
+# Direct Decode and the write monitor
+
+With `direct_decode` enabled, each article is written to its final position in the file as soon as it is decoded, instead of being held in the Article Cache for the assembler to write later. This lowers memory usage and CPU load.
+Only yEnc articles can be written this way, since other encodings do not carry the offsets.
+
+Scattered small writes suit an SSD or NVMe, but not every disk. Therefore SABnzbd includes a write monitor that watches how fast the `Temporary Download Folder` absorbs the writes:
+
+- When the folder is on a rotational drive (HDD), articles are held in the Article Cache from the start.
+- While writing as articles arrive, the throughput of the writes is measured every few seconds. If it stays below 100 MB/s for 3 consecutive measurements, SABnzbd falls back to the Article Cache automatically.
+- After 5 minutes SABnzbd tries again to see if the disk keeps up. Every time it is refused, the wait doubles, up to 1 hour.
+- Changing the `Temporary Download Folder` restarts the detection.
+- When the disk cannot keep up, the measured write speed is also used to slow down the download so the Article Cache does not fill up.
+
+The setting grants permission, it does not force the behavior: turning `direct_decode` on for a disk that cannot take it changes nothing. The decisions of the monitor are written to the log (Info level).
+
 # Requirements and limitations
 
 ## Filesystem support (sparse files)
@@ -76,9 +98,9 @@ Direct Write depends on the ability to create **sparse files** on the destinatio
 - Most modern filesystems (such as NTFS on Windows and ext4/xfs/btrfs on Linux) support sparse files.
 - Some filesystems do not support sparse files correctly (for example certain legacy or network filesystems).
 
-If creating a sparse file fails, SABnzbd will:
+SABnzbd tests this at startup and each time the `Temporary Download Folder` is changed, by creating a small sparse file in the folder. If the test or later creating a sparse file fails, SABnzbd will:
 
-- Log a debug message that the sparse call failed.
+- Show a warning that Direct Write has been disabled because the folder does not support sparse files.
 - Automatically disable `direct_write` in the configuration.
 - Fall back to the normal append-based write mode for subsequent downloads.
 
@@ -105,5 +127,5 @@ If you enable Direct Write and do not observe any change in disk activity or per
 
 1. Verify that the Temporary and Completed folders are on local storage, not a network share.
 2. Check the SABnzbd logs (in **Debug** level) for messages about sparse file creation failures or Direct Write being disabled.
-3. If using an HDD, make sure the **Article Cache Limit** is configured to a reasonable value to avoid excessive random writes.
+3. If using an HDD, make sure the **Article Cache Limit** is configured to a reasonable value. SABnzbd keeps articles in the cache on rotational drives and when writes are slow, so you might see no change from `direct_decode`.
 4. If problems persist, you can safely disable `direct_write` again; SABnzbd will continue to work using the standard assembly method.

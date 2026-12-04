@@ -37,12 +37,12 @@ title: Switches
         </tr>
         <tr>
             <td><strong>Check before download</strong><br><span class="label label-primary">Advanced</span></td>
-            <td><p>To prevent wasteful downloading, you can let SABnzbd check the presence of a job on the server, before actually downloading it. If less than 100.2% of the total available data (including par2 files) is available, the job will be sent to History as failed. When you click "Retry", SABnzbd will attempt the download anyway. </p>
+            <td><p>To prevent wasteful downloading, you can let SABnzbd check the presence of a job on the server, before actually downloading it. If less than the required completion rate (by default 100.2%) of the data, excluding par2 files, is available, the job will be sent to History as failed. This check relies on <em>Abort jobs that cannot be completed</em> being enabled. When you click "Retry", SABnzbd will attempt the download anyway. </p>
             <p><span class="label label-warning">NOTE</span> The check slows down the total download considerably, use only when you're not in a hurry but wish not to waste your quota instead. Also it cannot be completely reliable, due to the way some servers remove posts.</p></td>
         </tr>
         <tr>
             <td><strong>Abort jobs that cannot be completed</strong></td>
-            <td>If on, when it becomes clear during download that a job can never be repaired, it will be aborted and sent to the History as failed. Should you retry the job, the check will not be done again, but the whole job will be tried instead.</td>
+            <td>If on, when it becomes clear during download that a job can never be repaired, it will be aborted and sent to the History as failed. This includes jobs where a par2 set has lost more blocks than the NZB contains repair blocks for. Should you retry the job, the check will not be done again, but the whole job will be tried instead.</td>
         </tr>
         <tr>
             <td><strong>Identical download detection</strong></td>
@@ -58,17 +58,17 @@ title: Switches
         </tr>
         <tr>
             <td><strong>Action when encrypted RAR is downloaded</strong></td>
-            <td>For more info see <a href="/wiki/advanced/password-protected-rars">Password-protected RARs</a>. You can choose to either continue, abort or pause the download.</td>
+            <td>For more info see <a href="/wiki/advanced/password-protected-rars">Password-protected RARs</a>. You can choose to continue (Off), pause the download or fail the job (move it to the History).</td>
         </tr>
         <tr>
             <td><strong>Unwanted extensions</strong></td>
-            <td><p>Downloads that contain files with a listed extension can be paused or aborted. Extensions are input as a comma-separated list, for example <code>exe,com,cmd,bat</code> to trigger on common Windows executable content. <br>Basic wildcards and regular expressions are also supported, for example <code>re:mp*</code> or <code>re:r[0-9]{2}</code> (the latter matching <code>r00</code> through <code>r99</code>).</p>
+            <td><p>Downloads that contain files with a listed extension can be paused or failed. Extensions are checked in the NZB, in the archive contents while downloading, and on the final files after unpacking. Files without an extension are never considered unwanted. Extensions are input as a comma-separated list, for example <code>exe,com,cmd,bat</code> to trigger on common Windows executable content. <br>Basic wildcards and regular expressions are also supported, for example <code>re:mp*</code> or <code>re:r[0-9]{2}</code> (the latter matching <code>r00</code> through <code>r99</code>).</p>
             <p>In <code>Blacklist</code> mode, only the listed extensions trigger the configured action; everything else is ignored. <code>Whitelist</code> mode is more paranoid: only listed extensions get a free pass; jobs that contain files with <em>any</em> other extension, no matter how small or harmless, will be considered unwanted.</p>
-            <p><span class="label label-warning">NOTE</span> Whitelist mode is best combined with the Pause action, until you have a carefully curated list of wanted extensions.</p></td>
+            <p><span class="label label-warning">NOTE</span> Whitelist mode is best combined with the Pause action, until you have a carefully curated list of wanted extensions. Files that are only found after the download has completed are deleted, because Pause is no longer possible then.</p></td>
         </tr>
         <tr>
             <td><strong>Action when unwanted extension detected</strong></td>
-            <td>Pause or abort downloads when an unwanted extension is detected. Setting this option to Off disables detection of unwanted extensions.</td>
+            <td>Pause the job or fail it (move to the History) when an unwanted extension is detected. Setting this option to Off disables detection of unwanted extensions.</td>
         </tr>
         <tr>
             <td><strong>Automatically sort queue</strong><br><span class="label label-primary">Advanced</span></td>
@@ -97,23 +97,23 @@ title: Switches
     <tbody>
         <tr>
             <td><strong>Pause downloading during post-processing</strong></td>
-            <td>Will pause the queue while verifying and repairing, only needed for resource-constrained systems (like NAS-devices).</td>
+            <td>Pauses the queue during the whole post-processing of a job (verify, repair, unpack, move and script) and resumes when it finishes. Only needed for resource-constrained systems (like NAS-devices).</td>
         </tr>
         <tr>
             <td><strong>Download all par2 files</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>Download all par2 files when (after verification) the job was damaged. Prevents multiple rounds of verification.<br>
+            <td>Download all par2 files as soon as the job is found to be damaged, instead of only the number of repair blocks that are needed. Saves a trip back to the queue for extra par2 files.<br>
             <span class="label label-warning">NOTE</span> SABnzbd will already download extra par2 files if it detects problems during the download, so usually this option is not required.</td>
         </tr>
         <tr>
             <td><strong>External process priority</strong><br><span class="label label-primary">Advanced</span></td>
-            <td><p>Windows-only. Set process priority of programs started by SABnzbd, like the repair and unpack processes.</p>
+            <td><p>Windows-only. Set process priority of programs started by SABnzbd, like unrar, 7-Zip and user scripts. Par2 repair runs inside SABnzbd and is not affected.</p>
                 <p><span class="label label-warning">NOTE</span> Setting <code>High</code> could result in significant slowdown of the system during processing!</p></td>
         </tr>
         <tr>
             <td><strong>Nice parameters</strong><br><span class="label label-primary">Advanced</span></td>
             <td>
                 <p>
-                    Linux-only. When SABnzbd runs external tools like <code>par2</code> and <code>unrar</code>, these tools may use up all CPU capacity.
+                    Linux-only. When SABnzbd runs external tools like <code>unrar</code> and <code>7-Zip</code> (and user scripts), these tools may use up all CPU capacity.
                     If you specify any parameters here, the <code>nice</code> command will be used to reduce the load on your system.
                 </p>
                 <p>Popular setting is <code>-n10</code>.</p>
@@ -127,7 +127,7 @@ title: Switches
             <td><strong>IONice parameters</strong><br><span class="label label-primary">Advanced</span></td>
             <td>
                 <p>
-                    Linux-only. When SABnzbd runs external tools like <code>par2</code> and <code>unrar</code>, these tools may use up all disk capacity.
+                    Linux-only. When SABnzbd runs external tools like <code>unrar</code> and <code>7-Zip</code> (and user scripts), these tools may use up all disk capacity.
                     If you specify any parameters here, the <code>ionice</code> command will be used to reduce the load on your system.
                 </p>
                 <p>Popular setting is <code>-c2 -n4</code>.</p>
@@ -143,11 +143,11 @@ title: Switches
         </tr>
         <tr>
             <td><strong>Post-Process only verified jobs</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>Only try to unpack jobs that passed the verification stage. If turned off, all jobs will be marked as Completed and moved to the Complete folder even if they are incomplete.</td>
+            <td>Only try to unpack jobs that passed the verification stage. If turned off, all jobs will be marked as Completed and moved to the Complete folder even if they are incomplete. Jobs with missing articles and no par2 files are also marked as failed, unless unrar can repair them using RAR recovery volumes.</td>
         </tr>
         <tr>
             <td><strong>Enable recursive unpacking</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>Unpack archives (rar, zip, 7z) within archives.</td>
+            <td>Unpack archives (rar, zip, 7z, tar) within archives.</td>
         </tr>
         <tr>
             <td><strong>Ignore any folders inside archives</strong><br><span class="label label-primary">Advanced</span></td>
@@ -159,14 +159,14 @@ title: Switches
         </tr>
         <tr>
             <td><strong>Ignore samples</strong></td>
-            <td>If enabled, delete anything that looks like sample files (containing the words <code>sample</code> or <code>proof</code>) after completion of post-processing.</td>
+            <td>If enabled, delete files that look like samples (containing the words <code>sample</code> or <code>proof</code>, unless they are long videos) after completion of post-processing. Par2 sets of samples are not verified or repaired. Nothing is deleted if every file would match.</td>
         </tr>
         <tr>
             <td><strong>Deobfuscate final filenames</strong></td>
             <td>
                 <p>If filenames of (large) files in the final folder look obfuscated or meaningless (like <code>19399393.ext</code> or <code>timmof.mkv</code>) they will be renamed to the job name.
                     Additionally, attempts to set the correct file extension based on the file signature if the extension is not present or meaningless.</p>
-                <p><span class="label label-warning">NOTE</span> If <a href="/wiki/configuration/{{ site.wiki_version }}/sorting">Sorting</a> is active for a specific job, this feature will not be applied.</p>
+                <p><span class="label label-warning">NOTE</span> <a href="/wiki/configuration/{{ site.wiki_version }}/sorting">Sorting</a> is applied afterwards, so it uses the deobfuscated names. Only runs on jobs that were verified and unpacked successfully, and is skipped for DVD/Bluray folder structures.</p>
             </td>
         </tr>
         <tr>
@@ -178,15 +178,15 @@ title: Switches
                     <li><strong>Extensions:</strong> <code>nfo, exe, sfv</code> (matches <code>.nfo</code>, <code>.exe</code>, <code>.sfv</code> files)</li>
                     <li><strong>Filenames:</strong> <code>thumbs.db</code> (matches that exact filename)</li>
                     <li><strong>Wildcard patterns:</strong> <code>*.tmp, cleanup.*</code> (matches using wildcards)</li>
-                    <li><strong>Path patterns:</strong> <code>images/*, */test.jpg, cache/*.log</code> (matches relative to the download folder)</li>
+                    <li><strong>Path patterns:</strong> <code>images/*, */test.jpg, cache/*.log</code> (matches relative to the job folder)</li>
                 </ul>
-                <p>Examples: <code>nfo, sfv, thumbs.db, *.tmp, images/*</code></p>
+                <p>Examples: <code>nfo, sfv, thumbs.db, *.tmp, images/*</code>. Only files that belong to the job are removed, and folders that become empty are removed too.</p>
                 <p><span class="label label-warning">NOTE</span> Path patterns containing <code>..</code> are silently ignored for security.</p>
             </td>
         </tr>
         <tr>
             <td><strong>History Retention</strong></td>
-            <td>Automatically delete <strong>completed</strong> jobs from History when new jobs are added or every day at midnight.
+            <td>Automatically delete <strong>completed</strong> jobs from History when a job finishes or every day at midnight. Failed jobs are never removed.
 
             <ul>
                 <li><code>Keep all jobs</code> = No automatic retention; all completed jobs stay in the History. This is the default.</li>
@@ -227,25 +227,25 @@ title: Switches
         </tr>
         <tr>
             <td><strong>Make Windows compatible</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>Especially useful for servers and sometimes external disks. Make sure names are compatible with Windows.</td>
+            <td>Especially useful for servers and sometimes external disks. Make sure names are compatible with Windows. Not shown on Windows, where it is always on.</td>
         </tr>
     </tbody>
 </table>
 <h2 id="toc5">Quota</h2>
-<p id="quota">If you're unlucky enough to have an ISP that uses strict download caps, you may want to set a monthly quota for SABnzbd.</p>
+<p id="quota">If you're unlucky enough to have an ISP that uses strict download caps, you may want to set a download quota for SABnzbd, per day, week or month.</p>
 <table class="table table-bordered table-hover">
     <tbody>
         <tr>
             <td><strong>Size</strong></td>
-            <td>In bytes. Example: <code>5G</code> (for 5 GB) or <code>1T</code> (for 1 TB)</td>
+            <td>In bytes, per quota period. Example: <code>5G</code> (for 5 GB) or <code>1T</code> (for 1 TB)</td>
         </tr>
         <tr>
             <td><strong>Quota Period</strong></td>
-            <td>Daily, Weekly, Monthly or Manual quota. With <code>Manual</code> the quota is never reset automatically; you reset it yourself.</td>
+            <td>Daily, Weekly, Monthly or Manual quota.</td>
         </tr>
         <tr>
             <td><strong>Reset day</strong></td>
-            <td>The day of the week or month when your ISP will reset your cap. Use 31 for the last day of the month.
+            <td>The day of the week or month when your ISP will reset your cap. Use 31 for the last day of the month, a day past the end of a shorter month resets on its last day.
             Optionally you can add a time of day, like 23:30.
             <ul>
                 <li>So for monthly you would enter <code>20&nbsp;23:30</code>, meaning the 20th of each month at 11:30PM.</li>

@@ -14,7 +14,7 @@ title: General
                     <li><code>127.0.0.1</code> or <code>[::1]</code> or <code>localhost</code> <em>(default)</em> = Access from this computer only</li>
                     <li>empty = Finds and listens on your local (IPv4) IP address. Used for accessing from other computers. localhost will not work anymore so update your bookmarks.<br>If no IPv6 address is available, the system hostname is used instead.</li>
                     <li><code>0.0.0.0</code> = Listens on all IPv4 interfaces (both local IP and localhost).</li>
-                    <li><code>::</code> = Listens on all IPv6 interfaces, for local and network access.</li>
+                    <li><code>::</code> = Listens on all IPv6 interfaces and, where the system supports dual-stack sockets, on all IPv4 interfaces too, for local and network access.</li>
                 </ul>
                 For more information and option to overwrite this setting at startup see <a href="/wiki/advanced/command-line-parameters">Command Line Parameters</a>
             </td>
@@ -29,7 +29,7 @@ title: General
 
         <tr>
             <td><strong>Web Interface Theme</strong><br></td>
-            <td>The look and feel of the web interface. SABnzbd must be restarted for the changes to take effect.</td>
+            <td>Choose the color scheme of the web interface: <code>Auto</code> (follows the dark/light setting of your operating system or browser, <em>default</em>), <code>Light</code> or <code>Night</code>. The change applies after saving, no restart is needed.</td>
         </tr>
         <tr>
             <td><strong>Language</strong></td>
@@ -58,7 +58,7 @@ title: General
                 <strong>HTTPS Chain Certificates</strong><br>
                 <span class="label label-primary">Advanced</span>
             </td>
-            <td>Files containing the HTTPS certificate, key and (optionally) chain Certificates.<br>SABnzbd must be restarted for changes to take effect.</td>
+            <td>Files containing the HTTPS certificate, key and (optionally) chain Certificates.<br>SABnzbd must be restarted for changes to take effect.<br>If you use the default self-signed certificate, the button next to the Certificate and Key fields generates a new one and restarts SABnzbd.</td>
         </tr>
     </tbody>
 </table>
@@ -70,7 +70,9 @@ title: General
                 <strong>SABnzbd Username</strong><br>
                 <strong>SABnzbd Password</strong>
             </td>
-            <td>You may want to limit access to the web interface to people knowing a username and password for the interface.</td>
+            <td>You may want to limit access to the web interface to people knowing a username and password for the interface.<br>
+                When set, the hamburger menu of the Glitter interface shows <strong>Active sessions</strong>, where you can see and log out a single session or all sessions.<br>
+                Changing the username or password signs out all sessions. <strong>Remember me</strong> on the login screen keeps you signed in after the browser is closed.</td>
         </tr>
         <tr>
             <td id="toc-eia"><strong>External internet access</strong></td>
@@ -83,14 +85,14 @@ title: General
                         <ul>
                             <li><code>No access</code> = No outside access is allowed at all.</li>
                             <li><code>Add NZB files</code> = Only NZB's can be added via the API, nothing else.</li>
-                            <li><code>API (no config)</code> = API is fully available (queue/history/add+remove NZB's/etc), except for methods that get or edit the configuration.</li>
+                            <li><code>API (no Config)</code> = API is fully available (queue/history/add+remove NZB's/etc), except for methods that get or edit the configuration.</li>
                             <li><code>Full API</code> = All API methods are available, including editing the configuration.</li>
                         </ul>
                     </li>
                     <li>
                         <strong>Full API &amp; Web Interface:</strong>
                         <ul>
-                            <li><code>Full Web Interface</code> = The full API methods and the web interface are available. Users are always shown the login screen if username/password are set.</li>
+                            <li><code>Full Web interface</code> = The full API methods and the web interface are available. Users are always shown the login screen if username/password are set.</li>
                             <li><code>Full Web interface - Only external access requires login</code> = Only users outside the local network ranges are shown the login screen if username and password are set.</li>
                         </ul>
                     </li>
@@ -99,14 +101,14 @@ title: General
         </tr>
         <tr>
             <td><strong>API Key</strong></td>
-            <td>This is the <em>secret key</em> that is needed in <a href="/wiki/configuration/{{ site.wiki_version }}/api">API calls</a>.<br><span class="label label-warning">NOTE</span> When you click the Change button, you'll need to tell your utilities the new key.</td>
+            <td>This is the <em>secret key</em> that is needed in <a href="/wiki/configuration/{{ site.wiki_version }}/api">API calls</a>.<br><span class="label label-warning">NOTE</span> When you click the Generate New Key button, you'll need to tell your utilities the new key.<br>The QR code button shows the key as a QR code, for example to scan it into a mobile app.</td>
         </tr>
         <tr>
             <td><strong>NZB Key</strong></td>
             <td>
                 This is similar to the API Key, but only allows external applications to add NZB's. <br>
                 <span class="label label-warning">NOTE</span> After adding NZB's, external applications do not have access to the queue to monitor the progress of the download.<br>
-                <span class="label label-warning">NOTE</span> When you click the Change button, you'll need to tell your utilities the new key.
+                <span class="label label-warning">NOTE</span> When you click the Generate New Key button, you'll need to tell your utilities the new key.
             </td>
         </tr>
     </tbody>
@@ -116,12 +118,12 @@ title: General
 <table class="table table-bordered table-hover">
     <tbody>
         <tr>
-            <td><strong>Launch browser on startup</strong></td>
+            <td><strong>Launch Browser on Startup</strong></td>
             <td>Enable to auto-launch of the browser when SABnzbd is started.</td>
         </tr>
         <tr>
-            <td><strong>Check for new release</strong></td>
-            <td>If enabled, SABnzbd will check once a day whether a new release has been published.</td>
+            <td><strong>Check for New Release</strong></td>
+            <td>SABnzbd checks once a day whether a new release has been published. <code>Also test releases</code> includes Beta and Release Candidate versions.</td>
         </tr>
         <tr>
             <td><strong>HTTPS certificate verification</strong><br><span class="label label-primary">Advanced</span></td>
@@ -135,7 +137,8 @@ title: General
                     <li><code>socks5://hostname:port</code> (no login)</li>
                 </ul>
                 <span class="label label-warning">NOTE</span> The connection between the client and the server will use SSL if enabled. However, the connection between the proxy and the client will not.
-                This means that the data transferred between the client and the server are hidden for anyone including the proxy, but the username and password for the proxy and the server address are unencrypted.</td>
+                This means that the data transferred between the client and the server are hidden for anyone including the proxy, but the username and password for the proxy and the server address are unencrypted.<br>
+                The proxy is used for all outgoing connections. SABnzbd must be restarted for changes to take effect.</td>
         </tr>
     </tbody>
 </table>
@@ -146,9 +149,9 @@ title: General
         <tr>
             <td><strong>Maximum line speed</strong></td>
             <td>
-                Set how fast your internet connection is, in bytes/sec. <br>
+                Set how fast your internet connection is, in bytes/sec. Choose <code>B/s</code>, <code>KB/s</code> or <code>MB/s</code>. <br>
                 <span class="label label-warning">NOTE</span> If you have an ISP-speed of 10Mbit/sec, you should enter <code>1MB/s</code> here.<br>
-                <span class="label label-info">NOTE</span> If you set a value of <code>150MB/s</code> or higher, some <a href="/wiki/configuration/{{ site.wiki_version }}/special#toc1">performance settings</a> are increased automatically.
+                <span class="label label-info">NOTE</span> If you set a value of more than <code>150MB/s</code>, some <a href="/wiki/configuration/{{ site.wiki_version }}/special#toc1">performance settings</a> are increased automatically.
             </td>
         </tr>
         <tr>
@@ -168,7 +171,7 @@ title: General
                 </ul>
 
                 <p>See <a href="/wiki/advanced/highspeed-downloading">High speed downloading</a> for more information.<br>
-                Article Cache is limited to <code>1G</code> on 32bit systems and <code>4G</code> on 64bit systems.</p>
+                Article Cache is limited to <code>1G</code> on 32bit systems and <code>4G</code> on 64bit systems. The limit is also capped at the amount of system memory minus 512MB, so a larger value is reduced automatically.</p>
             </td>
         </tr>
     </tbody>
@@ -189,7 +192,7 @@ title: General
         </tr>
         <tr>
             <td><strong>Restore backup</strong></td>
-            <td>Restore a backup of the configuration file and databases.</td>
+            <td>Restore a backup of the configuration file and databases. The backup is applied when SABnzbd is restarted. For security reasons some settings (such as External internet access) are not restored and keep their current value.</td>
         </tr>
     </tbody>
 </table>

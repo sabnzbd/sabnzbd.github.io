@@ -4,7 +4,7 @@ title: Install SABnzbd for Windows from source
 
 Running the source Python (.py) files on a Windows system is not recommended unless you want to try the latest GitHub copy, or make changes yourself.
 
-1. Install Python 3.10 or higher from [Python.org](http://www.python.org/).
+1. Install Python 3.10 or higher from [Python.org](http://www.python.org/). Support for Python 3.10 ends with SABnzbd 5.3.
 2. Install [Git for Windows](https://git-for-windows.github.io/) on your system. The default options are OK.
 3. Get a local copy (clone) of the SABnzbd source by opening Git Bash from the start menu and running:
 

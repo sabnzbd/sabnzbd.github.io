@@ -14,6 +14,7 @@ SABnzbd comes with sensible defaults that work out of the box. Beyond those, the
 - [Notifications](/wiki/configuration/{{ site.wiki_version }}/notifications): email, desktop and mobile notification services.
 - [Scheduling](/wiki/configuration/{{ site.wiki_version }}/scheduling): pause, resume, speed limits and other timed actions.
 - [RSS](/wiki/configuration/{{ site.wiki_version }}/rss): read RSS feeds and filter which jobs to grab automatically.
+- [Indexer Search](/wiki/configuration/{{ site.wiki_version }}/nzbsearch): search your indexers for NZBs and add them from within SABnzbd.
 - [Special](/wiki/configuration/{{ site.wiki_version }}/special): advanced settings that are not shown in the normal interface.
 - [API Reference](/wiki/configuration/{{ site.wiki_version }}/api): control SABnzbd from other programs.
 

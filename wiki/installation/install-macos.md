@@ -13,7 +13,7 @@ Pick the right folder for your macOS version and drag SABnzbd to the Application
 
 Running the source Python (.py) files on a macOS system is not recommended unless you want to try the latest GitHub copy, or make changes yourself.
 
-1. Make sure you have [Python 3.10 or higher](http://www.python.org) installed. Check with `python3 --version`.
+1. Make sure you have [Python 3.10 or higher](http://www.python.org) installed. Check with `python3 --version`. Support for Python 3.10 ends with SABnzbd 5.3.
 2. Get a local copy (clone) of the SABnzbd source by running in the Terminal:
 
     ```

@@ -7,21 +7,25 @@ title: Notifications
     SABnzbd will try to use SSL secured email when supported by the mail server (this normally requires a user account and password).
     Even Google mail (gmail.com) is possible.
 </p>
-<p>It's possible to create your own email format by using <a href="/wiki/advanced/email-templates">templates</a>.</p>
+<p>It's possible to create your own email format by using <a href="/wiki/advanced/email-templates">templates</a>. The templates folder (<code>email_dir</code>) can only be set in <code>sabnzbd.ini</code>, not in the web interface.</p>
+<p>Use the <code>Test Email</code> button to check your settings.</p>
 <h3 id="toc0">Email options</h3>
 <table class="table table-bordered table-hover">
     <tbody>
         <tr>
-            <td><strong>Errors</strong></td>
-            <td>Send an email when a download fails for any reason</td>
+            <td><strong>Email Notification On Job Completion</strong></td>
+            <td>
+                Choose when an email is sent after a job is fully post-processed: <code>Never</code>, <code>Always</code> or <code>Error-only</code> (only when the job failed for any reason).<br>
+                Unless it is set to <code>Never</code>, you can select the categories the emails are sent for. If only <em>Default</em> is selected, emails are sent for all categories.
+            </td>
         </tr>
         <tr>
-            <td><strong>End-of-job notifications</strong></td>
-            <td>Send an email after each job is completed and fully post-processed</td>
-        </tr>
-        <tr>
-            <td><strong>Disk full notifications</strong></td>
+            <td><strong>Disk Full Notifications</strong></td>
             <td>Send an email when SABnzbd paused because the disk is almost full</td>
+        </tr>
+        <tr>
+            <td><strong>Send RSS notifications</strong></td>
+            <td>Send an email when an RSS feed adds jobs to the queue</td>
         </tr>
     </tbody>
 </table>
@@ -30,24 +34,24 @@ title: Notifications
 <table class="table table-bordered table-hover">
     <tbody>
         <tr>
-            <td><strong>SMTP server</strong></td>
+            <td><strong>SMTP Server</strong></td>
             <td>The mail server you use (eg smtp.my-isp.com). If needed you can append a non-standard mail port (e.g. special.my-isp.com:455)</td>
         </tr>
         <tr>
-            <td><strong>Email recipient</strong></td>
+            <td><strong>Email Recipient</strong></td>
             <td>The email address to which the emails must be sent.</td>
         </tr>
         <tr>
-            <td><strong>Email sender</strong></td>
+            <td><strong>Email Sender</strong></td>
             <td>The email address of the sender. This can be a fake address, but your emails may be flagged as spam. Especially when you also set an account name and password, it is better to use your own real email address.</td>
         </tr>
         <tr>
-            <td><strong>Account name</strong></td>
-            <td>User name of the email account used to send the emails.</td>
+            <td><strong>OPTIONAL Account Username</strong></td>
+            <td>User name of the email account used to send the emails, when the mail server requires authentication.</td>
         </tr>
         <tr>
-            <td><strong>Account password</strong></td>
-            <td>Password of the email account used to send the emails. <br><span class="label label-danger">WARNING</span> this password is stored as plain text in the INI file.</td>
+            <td><strong>OPTIONAL Account Password</strong></td>
+            <td>Password of the email account used to send the emails, when the mail server requires authentication. <br><span class="label label-danger">WARNING</span> this password is stored as plain text in the INI file.</td>
         </tr>
     </tbody>
 </table>
@@ -55,28 +59,28 @@ title: Notifications
 <table class="table table-bordered table-hover">
     <tbody>
         <tr>
-            <td><strong>SMTP server</strong></td>
+            <td><strong>SMTP Server</strong></td>
             <td>smtp.gmail.com:587</td>
         </tr>
         <tr>
-            <td><strong>Email recipient</strong></td>
+            <td><strong>Email Recipient</strong></td>
             <td><em><strong>you</strong></em>@gmail.com</td>
         </tr>
         <tr>
-            <td><strong>Email sender</strong></td>
+            <td><strong>Email Sender</strong></td>
             <td><em><strong>you</strong></em>@gmail.com This can be a fake address, but you will have to put it in your Gmail contact list, otherwise Google will think you are sending spam.</td>
         </tr>
         <tr>
-            <td><strong>Account name</strong></td>
+            <td><strong>OPTIONAL Account Username</strong></td>
             <td><em><strong>you</strong></em>@gmail.com</td>
         </tr>
         <tr>
-            <td><strong>Account password</strong></td>
+            <td><strong>OPTIONAL Account Password</strong></td>
             <td><em><strong>password</strong></em></td>
         </tr>
     </tbody>
 </table>
-<p>Gmail requires you to enable 2-Step Verification on your Google account and then create an "App Password" for SABnzbd to use as the Account password.<br>
+<p>Gmail requires you to enable 2-Step Verification on your Google account and then create an "App Password" for SABnzbd to use as the <code>OPTIONAL Account Password</code>.<br>
     See: <a href="https://support.google.com/mail/answer/1173270?hl=en">https://support.google.com/mail/answer/1173270?hl=en</a>
 </p>
 <p>For security reasons we recommend that you create a separate email account, just to send SABnzbd emails.</p>
@@ -99,7 +103,7 @@ title: Notifications
 
         <tr>
             <td>Startup/Shutdown</td>
-            <td>Startup, Shutdown</td>
+            <td>Startup, Shutdown, Shutdown finished</td>
         </tr>
         <tr>
             <td>Pause/Resume</td>
@@ -110,8 +114,8 @@ title: Notifications
             <td>New NZBs are added</td>
         </tr>
         <tr>
-            <td>Post-processing</td>
             <td>Post-processing started</td>
+            <td>Post-processing of a job starts</td>
         </tr>
         <tr>
             <td>Job finished</td>
@@ -119,7 +123,7 @@ title: Notifications
         </tr>
         <tr>
             <td>Job failed</td>
-            <td>Job failed</td>
+            <td>Job failed, URL fetching failed</td>
         </tr>
         <tr>
             <td>Queue finished</td>
@@ -127,7 +131,7 @@ title: Notifications
         </tr>
         <tr>
             <td>User logged in</td>
-            <td>Successful login (HTML form only)</td>
+            <td>Successful login</td>
         </tr>
         <tr>
             <td>Warning</td>
@@ -143,17 +147,19 @@ title: Notifications
         </tr>
         <tr>
             <td>Quota</td>
-            <td>A download or server quota has been reached</td>
+            <td>A download or server quota has been reached, or downloading resumed after a quota reset</td>
         </tr>
         <tr>
-            <td>Other</td>
-            <td>URL fetching failed, Shutdown finished, New release available</td>
+            <td>Other Messages</td>
+            <td>New release available</td>
         </tr>
     </tbody>
 </table>
 <hr>
-<h3 id="toc4">Windows balloons</h3>
-<p>Windows will show a modest text balloon connected to SABnzbd's System Tray icon.</p>
+<h3 id="toc4">Windows Notifications</h3>
+<p>Shown as a Windows toast notification, with action buttons where available. On older systems a text balloon connected to SABnzbd's System Tray icon is used instead.<br>
+    Not available when SABnzbd runs as a Windows service.
+</p>
 
 <h3 id="toc5">macOS Notification Center</h3>
 <p>Standard macOS Notification Service.<br>
@@ -165,11 +171,25 @@ title: Notifications
     When SABnzbd detects support for this protocol, it will allow you to enable the service.
 </p>
 
+<h3 id="prowl">Prowl</h3>
+<p>Requires a Prowl account. Enter your personal <code>API key for Prowl</code>. For each notification type you can choose the priority: <code>Off</code>, <code>Very Low</code>, <code>Moderate</code>, <code>Normal</code>, <code>High</code> or <code>Emergency</code>.</p>
+
+<h3 id="pushover">Pushover</h3>
+<p>Requires a Pushover account. Enter the <code>Application Token</code> and your <code>User Key</code>, and optionally the <code>Device(s)</code> the message should be sent to.
+    <code>Emergency retry</code> is how often (in seconds, default <code>60</code>) an emergency notification is repeated, and <code>Emergency expire</code> is how many seconds (default <code>3600</code>) it keeps being retried.
+    For each notification type you can choose the priority, from <code>Off</code> to <code>Emergency</code>.
+</p>
+
+<h3 id="pushbullet">Pushbullet</h3>
+<p>Requires a Pushbullet account. Enter your <code>Personal API key</code> and select the notification types to send.
+    To send to a specific device, set <code>pushbullet_device</code> in <code>sabnzbd.ini</code>, it is not shown in the web interface.
+</p>
+
 <h3 id="apprise">Apprise</h3>
 <p>SABnzbd has built-in support for Apprise, which allows you to connect to basically any notification service out there.<br>
     The full list of supported services and how to configure them can be found on the <a href="https://appriseit.com/" target="_blank">Apprise documentation</a>.
 </p>
-<p>Use a comma and/or space to identify more than one URL.
+<p>Enter the URLs in <code>Use default Apprise URLs</code>. Use a comma and/or space to identify more than one URL.
     You can override the default URLs for specific notification types, if desired.
 </p>
 
