@@ -13,7 +13,7 @@ title: Scheduling
     <tbody>
         <tr>
             <td><strong>Resume</strong></td>
-            <td>Continue downloading, Watched Folder scanning and RSS feed readouts.</td>
+            <td>Continue downloading, Watched Folder scanning and RSS feed reading.</td>
         </tr>
         <tr>
             <td><strong>Pause</strong></td>
@@ -23,8 +23,8 @@ title: Scheduling
             </td>
         </tr>
         <tr>
-            <td><strong>Pause-all</strong></td>
-            <td>Stop downloading, <a href="/wiki/configuration/{{ site.wiki_version }}/folders">Watched Folder</a> scanning and RSS feeds, stops all disk activity.</td>
+            <td><strong>Pause All</strong></td>
+            <td>Stop downloading, <a href="/wiki/configuration/{{ site.wiki_version }}/folders">Watched Folder</a> scanning and RSS feed reading.</td>
         </tr>
         <tr>
             <td><strong>Shutdown</strong></td>
@@ -36,15 +36,15 @@ title: Scheduling
         </tr>
         <tr>
             <td><strong>Speedlimit</strong></td>
-            <td>Set the speedlimiter to the given <code>%</code> value. This can also be in <code>K/M/G</code> notation, for example <code>4.5M</code> will set the speedlimit to 4.5MB/s.</td>
+            <td>Set the speedlimiter to the given <code>%</code> value. This can also be in <code>K/M/G</code> notation, for example <code>4.5M</code> will set the speedlimit to 4.5MB/s. A plain number from 1 to 100 is also a percentage. Percentages need the <code>Maximum line speed</code> from <a href="/wiki/configuration/{{ site.wiki_version }}/general">General</a> to be set, otherwise the limit is ignored.</td>
         </tr>
 
         <tr>
-            <td><strong>Pause post processing</strong></td>
+            <td><strong>Pause post-processing</strong></td>
             <td>Halt post-processing (except active job), while downloading continues.</td>
         </tr>
         <tr>
-            <td><strong>Resume post processing</strong></td>
+            <td><strong>Resume post-processing</strong></td>
             <td>Will resume post-processing, while downloading continues.</td>
         </tr>
         <tr>
@@ -111,5 +111,5 @@ title: Scheduling
     <code>11:00 Sunday Pause</code>
 </p>
 <p>Enable server on Monday 6:00AM:<br>
-    <code>06:00 Monday Enable my.usenet.com:119</code>
+    <code>06:00 Monday Enable server "my.usenet.com"</code>
 </p>
