@@ -4,17 +4,15 @@ title: Servers
 <p>If you want to download anything, you need to have access to one or more Usenet servers. For each server you need to specify its parameters.</p>
 <hr>
 <h2 id="toc1">Priorities</h2>
-<p>You assign each server a priority, a number between <code>0</code> (highest) and <code>99</code> (lowest).<br>
-    SABnzbd will first try to get articles from the group of servers with the highest priority.
-    Within the priority group, the first server with a free connection will be tried.
-    When the first tried server doesn't have an article, then another server with the same priority is tried.<br>
-    When none of the primary servers has a specific article, a lower priority group is tried. Within the lower priority group, the same method is used: the first server with a free slot is tried.
+<p>You assign each server a priority, a number between <code>0</code> (highest) and <code>99</code> (lowest). Servers that share the same priority form a group.<br>
+    SABnzbd first tries the highest priority group, using the first server in it that has a free connection. If that server does not have the article, another server in the same group is tried.<br>
+    Only when no server in the group has the article does SABnzbd move to the next lower priority group, using the same method.
 </p>
 
 <h2>Article availability</h2>
 <p>
     This statistic will show you how many of the requested articles were available on this server. The number of requested articles is included, to offer a comparison between the servers.
-    It could be that some higher priority servers are tried less often. If they are tried less often but still have a low article availability, it might not be worth having this subscription.
+    A backup (lower priority) server is only asked for articles the higher priority servers did not have, so it is tried less often. If such a server is tried rarely and still shows low article availability, the subscription may not be worth keeping.
 </p>
 
 <hr>
@@ -25,7 +23,7 @@ title: Servers
         <tr>
             <td><strong>Enable</strong></td>
             <td>
-                <p>If you have multiple servers, you can use this field to quickly enable or disable servers.</p>
+                <p>If you have multiple servers, you can use this field to quickly enable or disable servers. The checkbox on each server card applies immediately, without saving the form.</p>
                 <p>This field can be set/reset by the <a href="/wiki/configuration/{{ site.wiki_version }}/scheduling">Scheduler</a>.</p>
             </td>
         </tr>
@@ -60,8 +58,8 @@ title: Servers
             <td><strong>Connections</strong></td>
             <td>
                 Usenet providers offer different amounts of simultaneous connections.
-                You may need to specify the maximum amount allowed in order to get full speed. Do not use a large number.
-                Most servers work best with anything between <code>8</code> and <code>30</code>.<br>
+                You may need to specify the maximum amount allowed in order to get full speed. A large number rarely helps;
+                most servers work best with something between <code>8</code> and <code>30</code>.<br>
                 See <a href="/wiki/advanced/highspeed-downloading">High speed downloading</a> for more information.
             </td>
         </tr>
@@ -70,29 +68,29 @@ title: Servers
             <td>See Priorities section above.</td>
         </tr>
         <tr>
-            <td><strong>Retention</strong><br><span class="label label-primary">Advanced</span></td>
+            <td><strong>Retention time</strong><br><span class="label label-primary">Advanced</span></td>
             <td>
                 Set here the maximum retention time of your server. Retention means the number of days that articles are kept by the server. <code>0</code> means infinite retention. <br>
-                Only use this when you have multiple servers and you want to avoid that SABnzbd wastes time on asking servers for articles it cannot have.
-                Be aware that retention times advertised by Usenet providers are not absolute. If you set it too low, your others servers will be used more intensely.
+                Only use this when you have multiple servers and you want to stop SABnzbd wasting time asking servers for articles they cannot have.
+                Be aware that retention times advertised by Usenet providers are not absolute. If you set it too low, your other servers will be used more intensely.
                 There is no reason to set a retention time when you have only one server.
             </td>
         </tr>
         <tr>
             <td><strong>Timeout</strong><br><span class="label label-primary">Advanced</span></td>
-            <td>Time out in seconds for error recovery. Be careful, do not set this to a very low value, your provider will not like that. A common value is <code>60</code>.</td>
+            <td>Seconds to wait for the server to respond before the connection is dropped and retried. Between <code>20</code> and <code>240</code>, default <code>60</code>. Do not set this very low, your provider will not like that.</td>
         </tr>
         <tr>
             <td><strong>Certificate verification</strong><br><span class="label label-primary">Advanced</span></td>
             <td>
-                <p>SABnzbd will verify the certificates your server uses in order to verify its identity.</p>
+                <p>SABnzbd will verify the certificates your server uses in order to verify its identity. This only applies when SSL is enabled.</p>
                 <p>Read more on <a href="/wiki/advanced/certificate-errors">Certificate verification</a>.</p>
                 <p><span class="label label-danger">WARNING</span> Disabling or setting this check to <code>Minimal</code> allows anyone to redirect and intercept your traffic using <em>any</em> valid certificate! It is comparable to not using SSL at all.</p>
                 <ul>
                     <li><code>Strict</code> = Enforce full certificate verification. This is the most secure setting.</li>
                     <li><code>Medium</code> = Verify that the certificate is valid and matches the server address, but allow certificates locally injected (for example by firewall or virus scanner).</li>
                     <li><code>Minimal</code> = Verify that the certificate is valid. This is not secure, any valid certificate could be used.</li>
-                    <li><code>None</code> = No certification verification. This is not secure at all, anyone could intercept your connection.</li>
+                    <li><code>Disabled</code> = No certificate verification. This is not secure at all, anyone could intercept your connection.</li>
                 </ul>
             </td>
         </tr>
@@ -103,14 +101,14 @@ title: Servers
         <tr>
             <td><strong>Required</strong><br><span class="label label-primary">Advanced</span></td>
             <td>
-                <p>In case of connection failures, the download queue will be paused for a few minutes instead of skipping this server. This way you can prevent secondary (block) servers to be used when there is a temporary problem with your main server.</p>
+                <p>In case of connection failures (including a host name that does not resolve), the download queue will be paused for 5 minutes instead of skipping this server. This way you can prevent secondary (block) servers from being used when there is a temporary problem with your main server.</p>
                 <p><span class="label label-warning">NOTE</span> If you enable this on multiple servers, they all need to be available before the download queue will be unpaused.</p>
             </td>
         </tr>
         <tr>
             <td><strong>Optional</strong><br><span class="label label-primary">Advanced</span></td>
             <td>
-                <p>If you use multiple servers and some of these servers are not very reliable, you can declare them "optional". This means that if such a server causes too much problems (like time-outs) it will be ignored for some time.</p>
+                <p>If you use multiple servers and some of these servers are not very reliable, you can declare them "optional". This means that if more than 30% of its connections have problems (like time-outs), it will be ignored for 10 minutes.</p>
                 <p><span class="label label-warning">NOTE</span> When you declare a server with a long retention time as optional and the server is temporary out-of-service, SABnzbd will fall back to another server.
                     If the alternative server has a shorter retention time, you will miss articles if the articles are beyond the retention time of the alternative server.
                     It is best to set your most reliable and longest retention time server as a lower priority server but not as optional.
@@ -119,16 +117,23 @@ title: Servers
             </td>
         </tr>
         <tr>
+            <td><strong>Articles per request</strong><br><span class="label label-primary">Advanced</span></td>
+            <td>
+                <p>Number of articles to request per connection (pipelining). The default is <code>2</code>. Higher values can improve download speed but may cause issues with some servers or connections. Set to <code>1</code> to disable pipelining.</p>
+                <p>See <a href="/wiki/advanced/nntp-pipelining">NNTP Pipelining documentation</a> for more information.</p>
+            </td>
+        </tr>
+        <tr>
             <td><strong>Account expiration date</strong><br><span class="label label-primary">Advanced</span></td>
             <td>
-                <p>If you supply the expiration date of your server subscription, SABnzbd will warn you 5 days in advance.</p>
+                <p>If you supply the expiration date of your server subscription, SABnzbd will warn you daily, starting 5 days in advance. The date is cleared automatically on the expiration day.</p>
                 <p><span class="label label-warning">NOTE</span> The server will not be automatically disabled.</p>
             </td>
         </tr>
         <tr>
             <td><strong>Quota</strong><br><span class="label label-primary">Advanced</span></td>
             <td>
-                <p>If you have a block account, SABnzbd can warn you when your quota has expired. Most useful if you set it at around 75% of the block size that you bought, so you are warned early.</p>
+                <p>If you have a block account, SABnzbd can warn you when your quota has been used up. The quota is counted from the moment you set it. Use bytes, optionally followed by <code>K</code>, <code>M</code> or <code>G</code>. It is checked every 10 minutes. When the usage exceeds the quota, SABnzbd sends a warning and clears the field. Set it at around 75% of the block size you bought, so you are warned early.</p>
                 <p><span class="label label-warning">NOTE</span> The server will not be automatically disabled.</p>
             </td>
         </tr>
@@ -138,3 +143,28 @@ title: Servers
         </tr>
     </tbody>
 </table>
+
+<hr>
+<h2 id="toc3">Buttons and statistics</h2>
+<table class="table table-bordered table-hover">
+    <tbody>
+        <tr>
+            <td><strong>Test Server</strong></td>
+            <td>Connects to the server with the values in the form and reports the result, such as a wrong port, SSL problem, time-out or login error. When adding a new server, the <code>Add Server</code> button stays disabled until a test has succeeded.</td>
+        </tr>
+        <tr>
+            <td><strong>Clear Counters</strong></td>
+            <td>Reset the bandwidth and article statistics of this server.</td>
+        </tr>
+        <tr>
+            <td><strong>Remove Server</strong></td>
+            <td>Delete this server from the configuration.</td>
+        </tr>
+        <tr>
+            <td><strong>Statistics</strong></td>
+            <td>Each server shows its bandwidth (total, today, this week, this month and for the selected dates), article availability, the expiration date and the quota left. Charts of the daily bandwidth and article availability use the date range at the top of the page (the last 30 days by default).</td>
+        </tr>
+    </tbody>
+</table>
+<p><span class="label label-warning">NOTE</span> The <code>Add Server</code> form starts with SSL enabled, port <code>563</code>, <code>16</code> connections and <code>2</code> articles per request. If you leave the port empty, <code>563</code> is used with SSL and <code>119</code> without.</p>
+<p>Changes to a server are applied without restarting SABnzbd. Servers that are busy finish their current articles first.</p>

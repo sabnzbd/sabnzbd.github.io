@@ -164,7 +164,8 @@ title: API reference
             <td><code>category</code> / <code>cat</code> <small>optional</small></td>
             <td>Only return jobs with the specified category or categories (separated by a comma)<br>
                 Use <code>*</code> for Default
-        </td>
+            </td>
+        </tr>
         <tr>
             <td><code>priority</code> <small>optional</small></td>
             <td>Only return jobs with the specified priority or priorities (separated by a comma)
@@ -603,6 +604,7 @@ title: API reference
 <p>Full history output with details about all jobs. The <code>queue</code> and the <code>history</code> output share many common fields, but the history also contains statistics about how much has been downloaded in the past day, week, month and total.</p>
 <pre><code>api?mode=history&amp;start=START&amp;limit=LIMIT&amp;cat=CATEGORY&amp;search=SEARCH&amp;nzo_ids=NZO_ID_1,NZO_ID_2,NZO_ID_3&amp;failed_only=0</code></pre>
 <p><span class="label label-warning">NOTE</span> Some of the less obvious output parameters are described below.</p>
+
 <table class="table table-bordered table-hover">
     <thead>
         <tr>
@@ -631,7 +633,8 @@ title: API reference
             <td><code>category</code> / <code>cat</code> <small>optional</small></td>
             <td>Only return jobs with the specified category or categories (separated by a comma)<br>
                 Use <code>*</code> for Default
-        </td>
+            </td>
+        </tr>
         <tr>
             <td><code>status</code> <small>optional</small></td>
             <td>Only return jobs with the specified status or statuses (separated by a comma)
@@ -714,22 +717,21 @@ title: API reference
         "month_size": "167.3 G",
         "total_size": "678.1 G",
         "last_history_update": 1469210913,
+        "version": "5.2.0",
         "slots": [
             {
                 "action_line": "",
                 "duplicate_key": "TV.Show/4/2",
-                "meta": null,
                 "fail_message": "",
                 "loaded": false,
                 "size": "2.3 GB",
                 "category": "tv",
                 "pp": "D",
-                "retry": 0,
+                "retry": false,
                 "script": "None",
                 "nzb_name": "TV.Show.S04E02.720p.BluRay.x264-xHD.nzb",
                 "download_time": 64,
                 "storage": "C:\\Users\\xxx\\Videos\\Complete\\TV.Show.S04E02.720p.BluRay.x264-xHD",
-                "has_rating": false,
                 "status": "Completed",
                 "script_line": "",
                 "completed": 1469172988,
@@ -738,7 +740,7 @@ title: API reference
                 "downloaded": 2436906376,
                 "report": "",
                 "password": "",
-                "path": "\\\\?\\C:\\SABnzbd\\TV.Show.S04E02.720p.BluRay.x264-xHD",
+                "path": "C:\\SABnzbd\\TV.Show.S04E02.720p.BluRay.x264-xHD",
                 "postproc_time": 40,
                 "name": "TV.Show.S04E02.720p.BluRay.x264-xHD",
                 "url": "TV.Show.S04E02.720p.BluRay.x264-xHD.nzb",
@@ -782,18 +784,16 @@ title: API reference
             {
                 "action_line": "",
                 "duplicate_key": "TV.Show/4/13",
-                "meta": null,
                 "fail_message": "",
                 "loaded": false,
                 "size": "2.3 GB",
                 "category": "tv",
                 "pp": "D",
-                "retry": 0,
+                "retry": false,
                 "script": "None",
                 "nzb_name": "TV.Show.S04E13.720p.BluRay.x264-xHD.nzb",
                 "download_time": 60,
                 "storage": "C:\\Users\\xxx\\Videos\\Complete\\TV.Show.S04E13.720p.BluRay.x264-xHD",
-                "has_rating": false,
                 "status": "Completed",
                 "script_line": "",
                 "completed": 1469172947,
@@ -802,12 +802,12 @@ title: API reference
                 "downloaded": 2491255137,
                 "report": "",
                 "password": "",
-                "path": "\\\\?\\C:\\SABnzbd\\TV.Show.S04E13.720p.BluRay.x264-xHD",
+                "path": "C:\\SABnzbd\\TV.Show.S04E13.720p.BluRay.x264-xHD",
                 "postproc_time": 82,
                 "name": "TV.Show.S04E13.720p.BluRay.x264-xHD",
                 "url": "TV.Show.S04E13.720p.BluRay.x264-xHD.nzb",
                 "md5sum": "85baf55ec0de0dc732c2af6537c5c01b",
-                "archive": true,
+                "archive": false,
                 "bytes": 2491255137,
                 "url_info": "",
                 "stage_log": [
@@ -1102,8 +1102,12 @@ title: API reference
             <td>Get the anonymized log file</td>
         </tr>
         <tr>
+            <td><a href="#scriptlog">scriptlog</a></td>
+            <td>Get the output of the post-processing script of a job</td>
+        </tr>
+        <tr>
             <td><a href="#del_config">del_config</a></td>
-            <td><span class="label label-primary">True/False</span> <span class="label label-warning">Config lock</span> Delete a configuration item within the "servers", "rss", "categories", or "sorters" sections.</td>
+            <td><span class="label label-primary">True/False</span> <span class="label label-warning">Config lock</span> Delete a configuration item within the "servers", "rss", "categories", "sorters", or "indexers" sections.</td>
         </tr>
         <tr>
             <td><a href="#get_config">get_config</a></td>
@@ -1178,6 +1182,22 @@ title: API reference
             <td><span class="label label-primary">True/False</span> <span class="label label-warning">Config lock</span> Remove all old log files, keeping only the current <code>sabnzbd.log</code></td>
         </tr>
         <tr>
+            <td><a href="#nzbsearch">nzbsearch</a></td>
+            <td>Search the configured indexers</td>
+        </tr>
+        <tr>
+            <td><code>mode=nzbsearch</code> <code>name=caps</code></td>
+            <td>Get the indexer category tree and the configured indexers</td>
+        </tr>
+        <tr>
+            <td><code>mode=config</code> <code><a href="#test_indexer">name=test_indexer</a></code></td>
+            <td>Test the connection to an indexer</td>
+        </tr>
+        <tr>
+            <td><a href="#sessions">sessions</a></td>
+            <td>List, or log out, the active web interface sessions</td>
+        </tr>
+        <tr>
             <td><a href="#translate">translate</a></td>
             <td>Translate a text to user's locale</td>
         </tr>
@@ -1243,8 +1263,14 @@ title: API reference
                 "2017-01-28": 1234,
                 "2017-01-29": 4567
             },
-            "articles_tried": 929299,
-            "articles_success": 8299
+            "articles_tried": {
+                "2017-01-28": 1250,
+                "2017-01-29": 4600
+            },
+            "articles_failed": {
+                "2017-01-28": 16,
+                "2017-01-29": 33
+            }
         },
         "News.server.net": {
             "week": 13151201741,
@@ -1255,19 +1281,111 @@ title: API reference
                 "2017-01-28": 1234,
                 "2017-01-29": 4567
             },
-            "articles_tried": 520400,
-            "articles_success": 78881
+            "articles_tried": {
+                "2017-01-28": 1250,
+                "2017-01-29": 4600
+            },
+            "articles_failed": {
+                "2017-01-28": 16,
+                "2017-01-29": 33
+            }
         }
     }
 }
 {% endhighlight %}
+
+<h2 id="nzbsearch">Search the indexers</h2>
+<p>Search all enabled <a href="/wiki/configuration/{{ site.wiki_version }}/nzbsearch">indexers</a> concurrently. Results are sorted by age, newest first.</p>
+<pre><code>api?mode=nzbsearch&amp;search=SEARCH&amp;cat=CATEGORY_IDS</code></pre>
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Input parameter</th>
+            <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><code>search</code></td>
+            <td>The text to search for</td>
+        </tr>
+        <tr>
+            <td><code>cat</code> <small>optional</small></td>
+            <td>Newznab category IDs to limit the search to (separated by a comma)</td>
+        </tr>
+    </tbody>
+</table>
+<p><span class="label label-warning">NOTE</span> The <code>url</code> of each result contains the API key of the indexer, so this call requires a higher <strong>External internet access</strong> level (see <a href="/wiki/configuration/{{ site.wiki_version }}/general">General</a>) than <code>name=caps</code>.</p>
+{% highlight json %}
+{
+    "nzbsearch": {
+        "query": "ubuntu",
+        "results": [
+            {
+                "title": "ubuntu-24.04-desktop-amd64",
+                "url": "https://indexer.example/api?t=get&id=abcdef&apikey=INDEXER_APIKEY",
+                "baselink": "indexer.example",
+                "size_str": "5.8 GB",
+                "age": "3d",
+                "category": "Other > Misc",
+                "details_url": "https://indexer.example/details/abcdef",
+                "password": false
+            }
+        ],
+        "total": 1,
+        "total_available": 1
+    }
+}
+{% endhighlight %}
+<p>Get the standard Newznab category tree and the configured indexers:</p>
+<pre><code>api?mode=nzbsearch&amp;name=caps</code></pre>
+<p>Returns the <code>categories</code> and <code>indexers</code> lists.</p>
+
+<h2 id="test_indexer">Test an indexer <span class="label label-warning">Config lock</span></h2>
+<p>Test the connection and credentials of an indexer, using the values you supply. If <code>api_key</code> consists only of <code>*</code> characters, the stored API key of the existing indexer is used.</p>
+<pre><code>api?mode=config&amp;name=test_indexer&amp;indexer=INDEXER_NAME&amp;host=HOST&amp;api_key=API_KEY</code></pre>
+{% highlight json %}
+{
+    "value": {
+        "result": true,
+        "message": "Connected"
+    }
+}
+{% endhighlight %}
+
+<h2 id="sessions">Web interface sessions</h2>
+<p>List the sessions that are logged in to the web interface. Sessions are only used when a username and password are set.</p>
+<pre><code>api?mode=sessions</code></pre>
+{% highlight json %}
+{
+    "sessions": [
+        {
+            "id": "SESSION_ID",
+            "created": 1786000000,
+            "last_seen": 1786003600,
+            "expires": 1786600000,
+            "ip": "192.168.1.20",
+            "user_agent": "Mozilla/5.0 ..."
+        }
+    ]
+}
+{% endhighlight %}
+<p>Log out a single session:</p>
+<pre><code>api?mode=sessions&amp;name=delete&amp;value=SESSION_ID</code></pre>
+<p>Log out all sessions, including the one making the call:</p>
+<pre><code>api?mode=sessions&amp;name=delete_all</code></pre>
 
 <h2 id="showlog">Get the anonymized log file</h2>
 <p>The log file is automatically anonymized and a copy of the <code>sabnzbd.ini</code> is attached.</p>
 <p><span class="label label-warning">NOTE</span> This call ignores the <code>output</code> parameter, it will always serve the file as a download.</p>
 <pre><code>api?mode=showlog</code></pre>
 
-<h2 id="del_config">Delete a configuration item within the "servers", "rss", "categories", or "sorters" sections. <span class="label label-warning">Config lock</span></h2>
+<h2 id="scriptlog">Get the post-processing script output</h2>
+<p>The output of the post-processing script of a job in the history is not part of the <code>history</code> output. Retrieve it as plain text with the <code>nzo_id</code> of the job:</p>
+<pre><code>api?mode=scriptlog&amp;value=NZO_ID</code></pre>
+<p><span class="label label-warning">NOTE</span> This call ignores the <code>output</code> parameter, it always returns the output as plain text.</p>
+
+<h2 id="del_config">Delete a configuration item within the "servers", "rss", "categories", "sorters", or "indexers" sections. <span class="label label-warning">Config lock</span></h2>
 <p>Used to delete an entry from the limited sections.</p>
 
 Example of deleting a <code>servers</code> by keyword:
@@ -1278,6 +1396,9 @@ Example of deleting a <code>rss</code> by keyword:
 
 Example of deleting a <code>categories</code> by keyword:
 <pre><code>api?mode=del_config&amp;section=categories&amp;keyword=audio</code></pre>
+
+Example of deleting an <code>indexers</code> by keyword:
+<pre><code>api?mode=del_config&amp;section=indexers&amp;keyword=MyIndexer</code></pre>
 
 <p>If you attempt to delete the default category <code>*</code> from the <code>categories</code> section, the system will replace the default categories.
 <pre><code>api?mode=del_config&amp;section=categories&amp;keyword=*</code></pre>
@@ -1300,8 +1421,8 @@ Example of filtering the server settings by keyword:
 <p>For example, changing the Cleanup-list to <code>.sfv,.nzb,.nfo,.ext</code> would look like this:</p>
 <pre><code>api?mode=set_config&amp;section=misc&amp;keyword=cleanup_list&amp;value=.sfv,.nzb,.nfo,.ext</code></pre>
 
-<h2>Setting server, RSS feed, category, or sorter settings</h2>
-<p>Changing settings for these sections is a bit different and requires one to specify the correct <code>name</code> of the server, RSS feed, category, or sorter. This <code>name</code> you can find in between double square brackets in the relevant section of your <code>sabnzbd.ini</code>, where it will for example say <code>[[news.newshosting.com]]</code> within the <code>[servers]</code> section, or <code>[[Feed1]]</code> in the <code>[rss]</code> section, and so on. Below the name you can see all variables you could set via the API for an item in that section. If the specified <code>name</code> doesn't match an existing one in the given section, it will be added there as a new item.</p>
+<h2>Setting server, RSS feed, category, sorter, or indexer settings</h2>
+<p>Changing settings for these sections is a bit different and requires one to specify the correct <code>name</code> of the server, RSS feed, category, sorter, or indexer. This <code>name</code> you can find in between double square brackets in the relevant section of your <code>sabnzbd.ini</code>, where it will for example say <code>[[news.newshosting.com]]</code> within the <code>[servers]</code> section, or <code>[[Feed1]]</code> in the <code>[rss]</code> section, or <code>[[MyIndexer]]</code> in the <code>[indexers]</code> section, and so on. Below the name you can see all variables you could set via the API for an item in that section. If the specified <code>name</code> doesn't match an existing one in the given section, it will be added there as a new item.</p>
 <p>Server example:</p>
 <pre><code>api?mode=set_config&amp;section=servers&amp;name=SERVER_NAME&amp;username=VALUE_1&amp;connections=VALUE_2</code></pre>
 <p>Category example:</p>
@@ -1310,6 +1431,8 @@ Example of filtering the server settings by keyword:
 <pre><code>api?mode=set_config&amp;section=rss&amp;name=FEED_NAME&amp;enable=VALUE_1&amp;pp=VALUE_2</code></pre>
 <p>Sorter example:</p>
 <pre><code>api?mode=set_config&amp;section=sorters&amp;name=SORTER_NAME&amp;sort_string=VALUE_1&amp;sort_cats=VALUE_2&amp;sort_type=VALUE_3</code></pre>
+<p>Indexer example:</p>
+<pre><code>api?mode=set_config&amp;section=indexers&amp;name=INDEXER_NAME&amp;host=VALUE_1&amp;api_key=VALUE_2&amp;api_path=VALUE_3&amp;enable=VALUE_4</code></pre>
 
 <h2 id="set_config_default">Reset config item to default value <span class="label label-primary">True/False</span> <span class="label label-warning">Config lock</span></h2>
 <p><span class="label label-warning">NOTE</span> Currently only for settings in the <code>misc</code> section of the config. Can accept multiple keywords to reset.</p>
