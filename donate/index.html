@@ -48,7 +48,7 @@ title: Donate
         <div class="row slider-row">
             <div class="donate-text-row">
                 <div class="donate-wrapper">
-                    <a class="btn btn-success" href="https://www.paypal.com/donate/?hosted_button_id=4WBYZNR9LXU7N" target="_blank" title="Donate via PayPal or credit card (PayPal account not required)" data-toggle="tooltip" data-placement="bottom">
+                    <a id="donate-paypal" class="btn btn-success" href="https://www.paypal.com/donate/?hosted_button_id=4WBYZNR9LXU7N" target="_blank" title="Donate via PayPal or credit card (PayPal account not required)" data-toggle="tooltip" data-placement="bottom">
                         Donate <span class="glyphicon glyphicon-chevron-right">
                     </span></a>
                     <span id="donate-amount">$ 10</span>
@@ -56,21 +56,52 @@ title: Donate
                 </div>
 
                 <script type="text/javascript">
-                    $('.donate-icon-row img, .slider-row .filled-circle, .slider-row .connect-dash').hover(function() {
-                        var hoverAmount = $(this).data('amount')
+                    // Browsers don't expose a currency, so derive it from the system time zone (where the computer is)
+                    function detectDonateCurrency() {
+                        try {
+                            if ((Intl.DateTimeFormat().resolvedOptions().timeZone || '').indexOf('Europe/') === 0) {
+                                return 'EUR'
+                            }
+                        } catch (e) {}
+                        return 'USD'
+                    }
+                    var donateCurrency = detectDonateCurrency()
 
-                        // Update text
-                        $('#donate-amount').text('$ ' + hoverAmount)
-                        $('#donate-text').html($('.donate-icon-row img[data-amount="' + hoverAmount + '"]').attr('alt'))
+                    function formatDonateAmount(amount) {
+                        try {
+                            return new Intl.NumberFormat('en-US', { style: 'currency', currency: donateCurrency, minimumFractionDigits: 0 }).format(amount)
+                        } catch (e) {
+                            return donateCurrency + ' ' + amount
+                        }
+                    }
+
+                    // The two PayPal IDs are different on purpose:
+                    // - hosted_button_id=4WBYZNR9LXU7N (in the HTML) is our saved PayPal donate button, used when JavaScript fails.
+                    //   PayPal ignores the amount and currency_code parameters for hosted buttons.
+                    // - business=5QN4NWWTZXXLG is our PayPal merchant ID (same recipient). With it PayPal does prefill
+                    //   the amount and currency, so the link below is built from it.
+                    var paypalAmountUrl = 'https://www.paypal.com/donate/?business=5QN4NWWTZXXLG&no_recurring=0&item_name=Support+development+of+SABnzbd&currency_code=' + donateCurrency + '&amount='
+
+                    function selectDonateAmount(amount) {
+                        // Update text and PayPal link
+                        $('#donate-amount').text(formatDonateAmount(amount))
+                        $('#donate-paypal').attr('href', paypalAmountUrl + amount)
+                        $('#donate-text').html($('.donate-icon-row img[data-amount="' + amount + '"]').attr('alt'))
 
                         // Update the dash
                         $('.filled-circle, .connect-dash, .donate-icon-row img').removeClass('selected').each(function() {
-                            if($(this).data('amount') <= hoverAmount) {
+                            if($(this).data('amount') <= amount) {
                                 $(this).addClass('selected')
                             }
                         })
+                    }
+
+                    $('.donate-icon-row img, .slider-row .filled-circle, .slider-row .connect-dash').hover(function() {
+                        selectDonateAmount($(this).data('amount'))
                     })
-                    $('.donate-icon-row img.selected').trigger('mouseover')
+
+                    // Set the default amount on load, so the link is correct even without hovering
+                    selectDonateAmount($('.donate-icon-row img.selected').last().data('amount'))
                     $('[data-toggle="tooltip"]').tooltip();
                 </script>
             </div>
