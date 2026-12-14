@@ -7,6 +7,7 @@ layout: null
 <head>
     <title>SABnzbd Servers</title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    {% include analytics.html %}
     <script src="/js/jquery-3.6.0.min.js"></script>
     <style>
         body {
@@ -75,7 +76,6 @@ layout: null
             </p>
         </div>
     </div>
-    {% include analytics.html %}
     <script type="text/javascript">
         // Open all links in a new tab (GA4 tracks the clicks itself)
         $(document.links).attr('target', '_blank');
