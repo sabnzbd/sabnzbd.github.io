@@ -1,0 +1,14 @@
+{% comment %}
+    Google Analytics 4 (gtag.js). The measurement ID is set in _config.yml.
+    Outbound link clicks are tracked by GA4's Enhanced measurement, so they need no code here.
+    gtag() is always defined, so pages can send events even when no ID is set.
+{% endcomment %}
+{% if site.ga_measurement_id and site.ga_measurement_id != "" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_measurement_id }}"></script>
+{% endif %}
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ site.ga_measurement_id }}');
+</script>

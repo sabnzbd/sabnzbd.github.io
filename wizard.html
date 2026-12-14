@@ -104,26 +104,10 @@ redirect_from:
             </a>
         </div>
     </div>
+    {% include analytics.html %}
     <script type="text/javascript">
-        // Google Analytics
-        (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-        (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-        m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-        })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
-
-        ga('create', 'UA-75649-16', 'auto');
-        ga('send', 'pageview');
-
-        // Add tracking to outbound links
-        $(document.links)
-        .attr('target', '_blank')
-        .click(function() {
-            // Actual tracking code, while the page loads in new tab
-            var theUrl = this.href
-            ga('send', 'event', 'outbound', 'click', theUrl, {
-                'transport': 'beacon'
-            });
-        });
+        // Open all links in a new tab (GA4 tracks the clicks itself)
+        $(document.links).attr('target', '_blank');
 
         // Fetch installer-language
         var lang = document.location.hash.replace('#', '')
@@ -142,7 +126,7 @@ redirect_from:
         }
 
         // Track the languages used (just for fun)
-        ga('send', 'event', 'wizard', 'click', lang);
+        gtag('event', 'wizard_language', {'language': lang});
 
         // Save it in localStorage to use when people return
         localStorage.setItem('user_lang', lang);

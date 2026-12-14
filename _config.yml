@@ -12,6 +12,9 @@ latest_testing: ''
 # Basic ad-URL
 ad_link: 'https://www.newshosting.com/partners/exclusive-usenet-offer/?a_aid=sabnzbd'
 
+# Google Analytics 4 measurement ID (G-XXXXXXXXXX), leave empty to disable
+ga_measurement_id: 'G-VX72ZKBVC4'
+
 # Extra plugins
 plugins:
   - jekyll-redirect-from
