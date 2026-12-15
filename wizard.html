@@ -126,7 +126,7 @@ redirect_from:
         }
 
         // Track the languages used (just for fun)
-        gtag('event', 'wizard_language', {'language': lang});
+        gtag('event', 'wizard_language', {'installer_language': lang});
 
         // Save it in localStorage to use when people return
         localStorage.setItem('user_lang', lang);

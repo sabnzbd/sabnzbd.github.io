@@ -80,12 +80,11 @@ title: Donate
                     //   PayPal ignores the amount and currency_code parameters for hosted buttons.
                     // - business=5QN4NWWTZXXLG is our PayPal merchant ID (same recipient). With it PayPal does prefill
                     //   the amount and currency, so the link below is built from it.
-                    var paypalAmountUrl = 'https://www.paypal.com/donate/?business=5QN4NWWTZXXLG&no_recurring=0&item_name=Support+development+of+SABnzbd&currency_code=' + donateCurrency + '&amount='
-
                     function selectDonateAmount(amount) {
                         // Update text and PayPal link
+                        // Amount and currency come first: GA4 cuts link URLs off after 100 characters.
                         $('#donate-amount').text(formatDonateAmount(amount))
-                        $('#donate-paypal').attr('href', paypalAmountUrl + amount)
+                        $('#donate-paypal').attr('href', 'https://www.paypal.com/donate/?business=5QN4NWWTZXXLG&amount=' + amount + '&currency_code=' + donateCurrency + '&no_recurring=0&item_name=Support+development+of+SABnzbd')
                         $('#donate-text').html($('.donate-icon-row img[data-amount="' + amount + '"]').attr('alt'))
 
                         // Update the dash
