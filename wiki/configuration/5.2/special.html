@@ -180,6 +180,7 @@ title: Special settings
             <td><span class="glyphicon glyphicon-check"></span></td>
             <td>Use the address in the <code>X-Forwarded-For</code> header to determine who a request came from, when the header is sent by a trusted proxy. Intended for use with a reverse proxy setup, where the IP address making the connection (as seen from the perspective of SABnzbd) is that of the proxy server rather than the system where the request actually originated. Which proxies are trusted is set with <code>xff_trusted_hosts</code>.<br>
             <br>When disabled no proxy is trusted, and a request carrying the header is refused rather than treated as coming from the proxy, because the client behind it cannot be identified.<br>
+            <br>Installations set up before 4.6.0 may still have this disabled, which since 5.2.0 refuses every request passing through a reverse proxy. See <a href="/wiki/extra/access-denied#behind-a-reverse-proxy">External internet access</a>.<br>
             <br><span class="label label-warning">NOTE</span> Cannot be changed through the API or restored from a backup, only in Config-&gt;Special or in <code>sabnzbd.ini</code>.</td>
         </tr>
         <tr>
