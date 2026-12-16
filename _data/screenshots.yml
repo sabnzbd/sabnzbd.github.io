@@ -2,14 +2,16 @@
   file: interface.png
 - title: Scales to any screen size
   file: phone-interface.png
+- title: Also comes in Night-mode
+  file: night-mode.png
+- title: Search all your indexers at once
+  file: nzb-search.png
 - title: Easy overview of all history details
   file: history-details.png
 - title: Every option, on every screen size
   file: phone-extra.png
 - title: Manage a job's individual files
   file: file-lists.png
-- title: Also comes in Night-mode
-  file: night-mode.png
 - title: Easy speed limiting
   file: set-speedlimit.png
 - title: Add NZB's or use drag-and-drop!
