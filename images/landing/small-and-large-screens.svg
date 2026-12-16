@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+<title>SABnzbd on a monitor, tablet and phone</title>
+<defs><symbol id="sab" viewBox="0 0 608 608"><path d="M630.988 320.63V188.324h99.863v-35.62l110.197 101.773L730.85 356.25v-35.62h-99.86z" fill="none" stroke-width="16.62" stroke="#000" transform="matrix(0 2.665 -2.7482 0 1003.016 -1657.67)"/><path d="M121.86 23.913h363.604v266.135h97.89l-279.69 293.667L23.97 290.048h97.89V23.913z" fill="#FFB300" class="logo-arrow-outer"/><path d="M303.664 583.797L122.274 23.975h362.78l-181.39 559.822z" class="logo-arrow-inner" fill="#FFCA28"/></symbol></defs>
+<path d="M84 102h22l4 12h-30z" fill="#313031"/>
+<rect x="70" y="112" width="50" height="5" rx="2.5" fill="#313031"/>
+<rect x="12" y="4" width="166" height="100" rx="5" fill="#313031" stroke="#fff" stroke-width="3" paint-order="stroke"/><rect x="17" y="9" width="156" height="90" rx="1" fill="#545454"/><use href="#sab" x="62" y="21" width="66" height="66"/>
+<rect x="166" y="32" width="64" height="86" rx="6" fill="#313031" stroke="#fff" stroke-width="3" paint-order="stroke"/><rect x="171" y="37" width="54" height="76" rx="1" fill="#545454"/><use href="#sab" x="179" y="56" width="38" height="38"/>
+<rect x="140" y="74" width="26" height="44" rx="4" fill="#313031" stroke="#fff" stroke-width="3" paint-order="stroke"/><rect x="142.5" y="76.5" width="21" height="39" rx="1.5" fill="#545454"/><use href="#sab" x="144" y="87" width="18" height="18"/>
+</svg>
