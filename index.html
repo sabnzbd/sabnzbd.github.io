@@ -93,6 +93,19 @@ title: The free and easy binary newsreader
 <script src="/js/featherlight.min.js"></script>
 
 <script type="text/javascript">
+    // Featherlight shrinks images to fit their container minus 1px (against rounding errors),
+    // so an image that fits exactly is still scaled down to 99.9% and becomes blurry.
+    // Only let Featherlight resize when the image does not fit at its full size.
+    var featherlightResize = $.featherlight.prototype.resize;
+    $.featherlight.prototype.resize = function(width, height) {
+        if (!width || !height) return;
+        this.$content.css('width', '').css('height', '');
+        var parent = this.$content.parent();
+        if (width > parent.width() || height > parent.height()) {
+            featherlightResize.call(this, width, height);
+        }
+    };
+
     // Slideshow only for frontpage
     $(document).ready(function() {
         if($("#frontpage-slideshow").length) {
