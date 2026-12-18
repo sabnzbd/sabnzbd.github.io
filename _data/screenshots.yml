@@ -1,32 +1,32 @@
 - title: Intuitive interface
-  file: interface.png
+  file: interface.webp
 - title: Scales to any screen size
-  file: phone-interface.png
+  file: phone-interface.webp
 - title: Also comes in Night-mode
-  file: night-mode.png
+  file: night-mode.webp
 - title: Search all your indexers at once
-  file: nzb-search.png
+  file: nzb-search.webp
 - title: Easy overview of all history details
-  file: history-details.png
+  file: history-details.webp
 - title: Every option, on every screen size
-  file: phone-extra.png
+  file: phone-extra.webp
 - title: Manage a job's individual files
-  file: file-lists.png
+  file: file-lists.webp
 - title: Easy speed limiting
-  file: set-speedlimit.png
+  file: set-speedlimit.webp
 - title: Add NZB's or use drag-and-drop!
-  file: add-nzb.png
+  file: add-nzb.webp
 - title: Quickly change settings
-  file: set-options.png
+  file: set-options.webp
 - title: Easy system check
-  file: dashboard.png
+  file: dashboard.webp
 - title: See active connections
-  file: connections-overview.png
+  file: connections-overview.webp
 - title: Customize the interface
-  file: skin-settings.png
+  file: skin-settings.webp
 - title: Tabbed-mode
-  file: tabbed.png
+  file: tabbed.webp
 - title: Specify any pause duration
-  file: set-custom-pause.png
+  file: set-custom-pause.webp
 - title: Easy configuration
-  file: config.png
+  file: config.webp
