@@ -92,12 +92,14 @@ layout: null
             "usenetserver.com",
             "easynews.com",
         ]
-        for (const hostname_key in all_hostnames) {
-            if(document.location.hash.includes(all_hostnames[hostname_key])) {
-                // Stop SABnzbd from loading
-                post_message = 'hide_server'
-                break;
-            }
+        if(all_hostnames.some(hostname => document.location.hash.includes(hostname))) {
+            // Stop SABnzbd from loading
+            post_message = 'hide_server'
+
+            // Remember this for a year, so other pages (like donate) can adapt to it.
+            // Needs to be a SameSite=None cookie, because we run in an iframe inside SABnzbd.
+            // Safari and Firefox isolate or block it by default, so no cookie means "unknown".
+            document.cookie = 'has_known_provider=yes; Max-Age=31536000; Path=/; Secure; SameSite=None'
         }
         window.parent.postMessage(post_message, document.referrer);
 
