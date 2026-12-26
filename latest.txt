@@ -1,4 +1,4 @@
 5.2.0
 https://sabnzbd.org/downloads.html
-5.2.1RC1
+5.2.1RC2
 https://sabnzbd.org/downloads.html
