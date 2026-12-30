@@ -192,6 +192,7 @@ title: Notifications
 <p>Enter the URLs in <code>Use default Apprise URLs</code>. Use a comma and/or space to identify more than one URL.
     You can override the default URLs for specific notification types, if desired.
 </p>
+<p><span class="label label-warning">NOTE</span> The timezone option (<code>tz=</code>) of Apprise URLs is not supported on Windows. Notifications will not be sent to URLs that use it.</p>
 
 <h3 id="nscript">Notification script</h3>
 <p>Allows implementation of custom notification services. See <a href="/wiki/configuration/{{ site.wiki_version }}/scripts/notification-scripts">Notification Scripts</a>.</p>
